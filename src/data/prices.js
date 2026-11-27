@@ -109,7 +109,7 @@ export const priceCategories = [
       'Első óra új vendégeknek: 2 000 Ft (vendégenként egyszer).',
       'Hozd el a barátod! Ha új vendéget hozol, aki bérletet vásárol, egy ingyenes alkalmat kapsz.',
       'Személyi edzéses vendégeimnek érvényes bérlettel 10% kedvezmény a csoportos bérletekből.',
-      'A bérletek a köredzésen és a GymStick edzésen is felhasználhatók. Online foglalás hamarosan.',
+      'A bérletek a köredzésen és a GymStick edzésen is felhasználhatók. Helyet a Foglalás oldalon foglalhatsz online.',
     ],
   },
   {

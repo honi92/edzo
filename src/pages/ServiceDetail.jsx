@@ -224,14 +224,14 @@ export default function ServiceDetail() {
                 <CalendarClock size={44} />
               </motion.span>
               <div>
-                <span className="soon-badge">Hamarosan</span>
+                <span className="soon-badge">Új</span>
                 <h3>Online időpontfoglalás</h3>
                 <p>
-                  Hamarosan itt választhatsz időpontot a csoportos órákra (köredzés, GymStick), láthatod, van-e még
-                  szabad hely, és emlékeztetőt is kapsz. Addig jelentkezz e-mailben vagy Viberen!
+                  Válassz időpontot a csoportos órákra (köredzés, GymStick), nézd meg, van-e még szabad hely, és
+                  foglald le a helyed Google-fiókkal pár kattintással.
                 </p>
               </div>
-              <NeonButton to={`/kapcsolat?csomag=${s.slug}`}>Jelentkezem</NeonButton>
+              <NeonButton to="/foglalas">Foglalok</NeonButton>
             </Reveal>
           </div>
         </section>

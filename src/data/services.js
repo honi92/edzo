@@ -239,7 +239,7 @@ export const services = [
     },
     booking: true,
     steps: [
-      { t: 'Jelentkezés', d: 'Előzetes bejelentkezéssel e-mailben vagy Viberen – online foglalás hamarosan.' },
+      { t: 'Jelentkezés', d: 'Foglalj helyet online a Foglalás oldalon, vagy jelentkezz e-mailben, Viberen.' },
       { t: 'Egészségügyi kérdőív', d: 'Az első óra előtt kitöltöd, hogy biztonságosan terhelhesselek.' },
       { t: 'Edzés', d: 'Gyere sportruhában, vizes palackkal – az eszközöket én hozom.' },
     ],

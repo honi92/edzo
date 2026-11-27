@@ -16,7 +16,8 @@ function render(r) {
   const url = urlOf(r.path)
   const t = esc(r.title)
   const d = esc(r.description)
-  return template
+  const html = r.noindex ? template.replace('index, follow', 'noindex, nofollow') : template
+  return html
     .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, `$1${d}`)
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${t}`)
@@ -42,11 +43,12 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
+  .filter((r) => !r.noindex)
   .map((r) => `  <url><loc>${urlOf(r.path)}</loc><lastmod>${today}</lastmod><priority>${r.path === '/' ? '1.0' : '0.8'}</priority></url>`)
   .join('\n')}
 </urlset>
 `,
 )
-writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
 
 console.log(`prerendered ${routes.length} routes + 404.html, sitemap.xml, robots.txt`)

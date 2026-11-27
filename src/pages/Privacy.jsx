@@ -30,6 +30,14 @@ export default function Privacy() {
         <li><strong>Időtartam:</strong> a kapcsolatfelvétel lezárását követő 1 évig; szerződés létrejötte esetén a szerződés megszűnését követő 5 évig (Ptk. elévülési idő).</li>
       </ul>
 
+      <h2>2/A. Bejelentkezés és online foglalás</h2>
+      <ul>
+        <li><strong>Kezelt adatok:</strong> a Google-fiókod neve, e-mail címe, profilképe és azonosítója (Google-bejelentkezéskor), a foglaláskor megadott név, telefonszám és megjegyzés, a lefoglalt óra adatai és a foglalás időpontja.</li>
+        <li><strong>Cél:</strong> az online időpontfoglalás és lemondás biztosítása, a résztvevők nyilvántartása, kapcsolattartás az óra változása esetén.</li>
+        <li><strong>Jogalap:</strong> a szerződés teljesítése, illetve megkötését megelőző lépések (GDPR 6. cikk (1) b) pont).</li>
+        <li><strong>Időtartam:</strong> az óra időpontját követő 1 évig; a fiókhoz tartozó adatokat kérésre korábban is törlöm.</li>
+      </ul>
+
       <h2>3. Ingyenes anyagok letöltése és hírlevél</h2>
       <ul>
         <li><strong>Kezelt adatok:</strong> keresztnév, e-mail cím, a feliratkozás időpontja, a hírlevélhez adott hozzájárulás.</li>
@@ -70,8 +78,13 @@ export default function Privacy() {
         <li><strong>Tárhely:</strong> {HOSTING.name}, {HOSTING.address} – a weboldal kiszolgálása.</li>
         <li><strong>E-mail:</strong> Google Ireland Ltd. (Gmail, Google Táblázatok, Apps Script), Gordon House, Barrow Street, Dublin 4, Írország – a beérkező üzenetek fogadása, a feliratkozók és a kiadott kedvezménykuponok nyilvántartása, a kupon e-mailek kiküldése.</li>
         <li>
-          <strong>Hírlevélküldő / online foglalási rendszer:</strong> bevezetésük esetén a szolgáltató neve itt kerül
-          feltüntetésre <Todo>bevezetéskor kitöltendő</Todo>.
+          <strong>Bejelentkezés és online foglalási rendszer:</strong> Google Ireland Ltd. (Firebase Authentication és
+          Cloud Firestore), Gordon House, Barrow Street, Dublin 4, Írország – a bejelentkezés és a foglalási adatok
+          tárolása (adatközpont: Frankfurt, Németország).
+        </li>
+        <li>
+          <strong>Hírlevélküldő:</strong> bevezetése esetén a szolgáltató neve itt kerül feltüntetésre{' '}
+          <Todo>bevezetéskor kitöltendő</Todo>.
         </li>
       </ul>
       <p>

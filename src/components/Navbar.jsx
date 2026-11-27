@@ -4,9 +4,11 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import SocialLinks from './SocialLinks'
+import AuthButton from './AuthButton'
 import { img } from '../data/services'
 
 const links = [
+  { to: '/foglalas', label: 'Foglalás' },
   { to: '/szolgaltatasok', label: 'Szolgáltatások' },
   { to: '/arak', label: 'Árak' },
   { to: '/cegeknek', label: 'Cégeknek' },
@@ -66,8 +68,10 @@ export default function Navbar() {
 
         <div className="nav-cta">
           <SocialLinks />
+          <AuthButton />
         </div>
         <SocialLinks className="nav-social-mobile" />
+        <AuthButton className="nav-auth-mobile" />
 
         <button className="nav-burger" onClick={() => setOpen((o) => !o)} aria-label="Menü">
           {open ? <X /> : <Menu />}

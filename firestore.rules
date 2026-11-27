@@ -1,0 +1,106 @@
+rules_version = '2';
+
+// HN Personal Training – foglalási rendszer jogosultságai.
+// Admin: akinek a (Google által igazolt) e-mail címével létezik dokumentum az admins gyűjteményben.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+    function slotPath(slotId) {
+      return /databases/$(database)/documents/slots/$(slotId);
+    }
+    function myBookingPath(slotId) {
+      return /databases/$(database)/documents/bookings/$(slotId + '_' + request.auth.uid);
+    }
+    function str(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    // Admin lista – csak a saját bejegyzését láthatja mindenki (így tudja a felület, admin-e).
+    match /admins/{email} {
+      allow get: if signedIn() && request.auth.token.email == email;
+      allow list, write: if false;
+    }
+
+    // Profil a következő foglalás előtöltéséhez.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin() || (
+        signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'phone', 'updatedAt'])
+        && str(request.resource.data.name, 1, 100)
+        && request.resource.data.email == request.auth.token.email
+        && str(request.resource.data.phone, 0, 30)
+        && request.resource.data.updatedAt == request.time
+      );
+    }
+
+    // Idősávok: a publikáltakat bárki láthatja (bejelentkezés nélkül is), a többit csak az admin.
+    match /slots/{slotId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['booked'])
+        && (
+          // Foglalás: +1 hely, csak ha a foglalás ugyanebben a lépésben létrejön, publikált jövőbeli óra, nincs betelve.
+          (
+            request.resource.data.booked == resource.data.booked + 1
+            && request.resource.data.booked <= resource.data.capacity
+            && resource.data.published == true
+            && resource.data.start > request.time
+            && !exists(myBookingPath(slotId))
+            && existsAfter(myBookingPath(slotId))
+          )
+          ||
+          // Lemondás: -1 hely, csak ha a saját foglalás ugyanebben a lépésben törlődik, legkésőbb 24 órával előtte.
+          (
+            request.resource.data.booked == resource.data.booked - 1
+            && resource.data.start > request.time + duration.value(24, 'h')
+            && exists(myBookingPath(slotId))
+            && !existsAfter(myBookingPath(slotId))
+          )
+        )
+      );
+    }
+
+    // Foglalások: a látogató csak a sajátját látja, az admin mindet.
+    match /bookings/{bookingId} {
+      allow get: if isAdmin() || (signedIn() && bookingId.matches('^.+_' + request.auth.uid + '$'));
+      allow list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if isAdmin() || (
+        signedIn()
+        && request.resource.data.keys().hasOnly(['slotId', 'uid', 'name', 'email', 'phone', 'note', 'slotStart', 'slotTitle', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && bookingId == request.resource.data.slotId + '_' + request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && str(request.resource.data.name, 1, 100)
+        && str(request.resource.data.phone, 6, 30)
+        && str(request.resource.data.note, 0, 500)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.slotStart == get(slotPath(request.resource.data.slotId)).data.start
+        && request.resource.data.slotTitle == get(slotPath(request.resource.data.slotId)).data.title
+        && getAfter(slotPath(request.resource.data.slotId)).data.booked
+             == get(slotPath(request.resource.data.slotId)).data.booked + 1
+      );
+
+      allow update: if isAdmin();
+
+      allow delete: if isAdmin() || (
+        signedIn()
+        && resource.data.uid == request.auth.uid
+        && get(slotPath(resource.data.slotId)).data.start > request.time + duration.value(24, 'h')
+        && getAfter(slotPath(resource.data.slotId)).data.booked
+             == get(slotPath(resource.data.slotId)).data.booked - 1
+      );
+    }
+  }
+}

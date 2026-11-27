@@ -7,6 +7,8 @@ import { LEGAL_UPDATED } from '../data/legal'
 const rows = [
   ['hn-cookie-consent', 'Szükséges', 'A süti-beállításaid megjegyzése.', 'amíg nem törlöd'],
   ['hn-downloads-unlocked', 'Szükséges', 'Megjegyzi, hogy feliratkoztál, így újra letöltheted az ingyenes anyagokat.', 'amíg nem törlöd'],
+  ['hn-auth', 'Szükséges', 'Megjegyzi, hogy bejelentkeztél, így a bejelentkezés oldalbetöltéskor helyreáll.', 'kijelentkezésig'],
+  ['firebase:authUser… (IndexedDB)', 'Szükséges', 'A Google-bejelentkezés munkamenete (Firebase Authentication) – csak ha bejelentkezel.', 'kijelentkezésig'],
 ]
 
 export default function Cookies() {

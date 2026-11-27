@@ -14,6 +14,18 @@ export const routes = [
       'Személyi edző Budapesten: ingyenes konzultáció, személyi edzés, 3 hónapos Alap, Komplex, Prémium és VIP csomagok, csoportos órák és céges személyi edzés.',
   },
   {
+    path: '/foglalas',
+    title: 'Online időpontfoglalás – csoportos órák és személyi edzés | HN Personal Training',
+    description:
+      'Nézd meg a szabad időpontokat, és foglald le a helyed Google-fiókkal pár kattintással: köredzés, GymStick, személyi edzés, konzultáció.',
+  },
+  {
+    path: '/admin',
+    title: 'Admin | HN Personal Training',
+    description: 'Foglalások kezelése.',
+    noindex: true,
+  },
+  {
     path: '/szolgaltatasok',
     title: 'Szolgáltatások – Konzultáció, személyi edzés, 3 hónapos programok | HN',
     description:
