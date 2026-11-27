@@ -255,12 +255,100 @@ export const services = [
     heroImage: 'p9698.jpg',
     heroPos: 'center 4%',
     heroPosMobile: 'center top',
-    infographic: { src: 'kinezio-tapaszok.jpg', alt: 'Kineziológiai tapaszok színei és jelentésük: fekete, testszínű, kék, rózsaszín, piros, zöld' },
-    price: 'Egyéni ajánlat',
-    priceSub: 'az árat a konzultáción egyeztetjük',
+    infographic: {
+      src: 'kinezio-tapaszok.jpg',
+      alt: 'Kineziológiai tapaszok színei és jelentésük: fekete, testszínű, kék, rózsaszín, piros, zöld',
+      title: 'Mit jelentenek a színek?',
+      text: [
+        'A tapaszokat többféle színben gyártják, és a színekhez sokan hagyományos jelentést kapcsolnak: a kéket hűsítőnek és nyugtatónak, a pirosat melegítőnek és élénkítőnek tartják, a fekete és a testszínű pedig a semleges, diszkrét választás. Ez a színterápiás szokás tapasztalaton alapul, a tapasz tartását és anyagát a szín nem befolyásolja.',
+        'A választás így lehet ízlés, megjelenés vagy hangulat kérdése is. Erről szól az alábbi színes tapaszos kép is.',
+      ],
+    },
+    price: '3 000 Ft-tól',
+    priceSub: 'területtől függően · több terület egyszerre kedvezménnyel',
     duration: 'felmérés + felhelyezés · személyesen',
-    description:
-      'A kineziológiai tapasz egy rugalmas, bőrbarát pamutszalag, amely a bőrre ragasztva együtt mozog a testtel. Okleveles Kinesiology-taping terapeutaként a felhelyezés előtt felmérem, hol és miért van szükséged támogatásra, és ehhez igazítom a tapasz irányát és feszességét. Viselhető edzés közben, munkában és otthon is, akár több napig – zuhanyozni is lehet vele.',
+    descTitle: 'Mi az a kineziológiai tapasz?',
+    description: [
+      'A kineziológiai tapasz (más néven kinesio tape vagy rugalmas sporttapasz) egy vékony, rugalmas, ragasztós textilszalag, amelyet közvetlenül a bőrre ragasztanak. Pamutalapú, hosszirányban jól nyúlik, és úgy tervezték, hogy a bőrhöz hasonlóan kövesse a mozgást.',
+      'A hagyományos, merev sporttapasszal ellentétben nem rögzíti az ízületet, hanem szabadon hagyja a mozgást. Vízálló kivitelben is kapható, ezért zuhanyzás és edzés közben is viselhető, többnyire több napig.',
+    ],
+    articles: [
+      {
+        title: 'Honnan ered?',
+        icon: 'Globe',
+        text: [
+          'A kineziológiai tapaszt Kenzo Kase japán kiropraktikus és akupunktőr fejlesztette ki, mert nem szerette az akkori merev sporttapaszokat, és olyan megoldást akart, amely támogatja a sérült izmot, de nem köti meg a mozgást.',
+          'A tapasz a sportolókon keresztül vált ismertté. A gyártó közlése szerint 1988 óta használják olimpiai versenyeken. Ma profi csapatok és egyéni sportolók világszerte használják.',
+        ],
+      },
+      {
+        title: 'Hogyan működik?',
+        icon: 'Activity',
+        text: [
+          'A bőrre ragasztott, rugalmas szalag a bőrön keresztül ingerli az érzékelőket, ezzel segítheti a testérzetet és csökkentheti a kellemetlen feszülés érzését.',
+          'Összefoglalva: a kineziológiai tapasz nem csodaszer, de sokaknak kényelmes kiegészítő az edzés és a regeneráció mellett. Sérülés vagy tartós panasz esetén mindig érdemes szakemberrel egyeztetni.',
+        ],
+      },
+      {
+        title: 'Mire használják?',
+        icon: 'Bandage',
+        text: ['A kineziológiai tapaszt leggyakrabban kiegészítő eszközként használják, nem önálló kezelésként. Tipikus felhasználási területei:'],
+        list: [
+          { b: 'Sport és edzés', t: 'térd, váll, boka, derék vagy vádli területén a mozgás közbeni biztonságérzet és a testérzet támogatására.' },
+          { b: 'Regeneráció', t: 'edzés utáni feszes, fáradt izmokra, kisebb terhelési panaszok idején.' },
+          { b: 'Rehabilitáció', t: 'fizioterapeuták és gyógytornászok a terápia részeként, kiegészítésként alkalmazzák.' },
+          { b: 'Mindennapok', t: 'ülőmunka okozta nyak- és hátfeszülésre, hosszú állás vagy fizikai munka mellett.' },
+        ],
+        after: 'A tapasz tehát inkább segítség, mint megoldás: a mozgás, az erősítés és a megfelelő terhelés nem helyettesíthető vele.',
+      },
+      {
+        title: 'Kik használják?',
+        icon: 'Users',
+        text: ['A tapasz a profi sportolóktól a hétköznapi mozgásig sokféle embernél megjelenik.'],
+        list: [
+          { b: 'Élsportolók és amatőrök', t: 'futók, kerékpárosok, labdajátékosok, súlyemelők, crossfitesek és mások, akik sokat terhelik a testüket.' },
+          { b: 'Edzők és sportszakemberek', t: 'a felkészülés és a regeneráció kiegészítéseként.' },
+          { b: 'Fizioterapeuták, gyógytornászok, kiropraktikusok', t: 'a kezelés mellett, a mozgás közbeni támogatásra.' },
+          { b: 'Irodai és fizikai dolgozók', t: 'a napi feszülésre, hosszú ülés vagy állás után.' },
+        ],
+        highlight: 'A felhelyezés technikája számít! Keress bizalommal!',
+      },
+    ],
+    priceTables: [
+      {
+        title: '🩹 Kineziológiai tapasz felhelyezése',
+        sub: 'egy terület',
+        cols: ['Terület', 'Például', 'Ár'],
+        rows: [
+          ['Kis terület', 'csukló, ujj, boka, könyök, nyaki szakasz', '3 000 Ft'],
+          ['Közepes terület', 'térd, váll, vádli, alkar', '4 000 Ft'],
+          ['Nagy terület', 'derék, teljes hát, comb', '5 000 Ft'],
+        ],
+      },
+      {
+        title: '✨ Több terület egyszerre?',
+        sub: 'a második és minden további terület 1 000 Ft-tal olcsóbb',
+        cols: ['További terület', 'Kedvezményes ár'],
+        rows: [
+          ['Kis terület', '2 000 Ft'],
+          ['Közepes terület', '3 000 Ft'],
+          ['Nagy terület', '4 000 Ft'],
+        ],
+      },
+      {
+        title: 'Példák',
+        sub: 'egy alkalommal felhelyezett tapaszokra',
+        cols: ['Területek', 'Számítás', 'Összesen'],
+        rows: [
+          ['Térd + boka', '4 000 + 2 000', '6 000 Ft'],
+          ['Két térd', '4 000 + 3 000', '7 000 Ft'],
+          ['Derék + váll', '5 000 + 3 000', '8 000 Ft'],
+          ['Két boka', '3 000 + 2 000', '5 000 Ft'],
+        ],
+      },
+    ],
+    priceNote:
+      'A kedvezmény egy alkalommal felhelyezett tapaszokra érvényes. Az árak 2027. március 1-től visszavonásig érvényesek. Alanyi adómentes vállalkozóként ÁFÁ-t nem számítok fel, a feltüntetett árak végösszegek.',
     includes: [
       'Rövid felmérés: panasz, mozgás, terhelés',
       'Személyre szabott felhelyezési technika',
@@ -270,9 +358,12 @@ export const services = [
       'Személyi edzés mellé is kérhető',
     ],
     faqs: [
-      { q: 'Meddig lehet viselni a tapaszt?', a: 'Általában néhány napig, a bőröd és a felhelyezés helyétől függően. A felhelyezéskor pontosan elmondom, mire figyelj.' },
-      { q: 'Számít a tapasz színe?', a: 'A tapasz tartása színtől független. A színek jelentése hagyományos színterápiás szokás, így azt választhatod, ami neked szimpatikus.' },
-      { q: 'Helyettesíti az orvosi kezelést?', a: 'Nem. Friss sérülés, erős fájdalom vagy egészségügyi panasz esetén előbb kérd ki orvosod véleményét.' },
+      { q: 'Mennyi ideig viselhető?', a: 'Általában 3–5 napig, a termék leírása szerint.' },
+      { q: 'Fürödhetek vele?', a: 'Igen, a legtöbb tapasz vízálló. Zuhany után csak itasd le, ne dörzsöld, és ne használj hajszárítót közvetlenül rá.' },
+      { q: 'Fájhat a levétele?', a: 'Ha lassan, a szőrnövekedés irányában húzod, és előtte megnedvesíted, többnyire nem. Sűrű szőrzetnél a lenyírás segít.' },
+      { q: 'Gyereknek is lehet ragasztani?', a: 'Gyermeknél érdemes előbb orvossal vagy gyógytornásszal egyeztetni.' },
+      { q: 'Biztosan működik?', a: 'Személyes tapasztalatom szerint a vendégeim jobb közérzetet és biztonságérzetet tapasztalnak használata közben. Tekintsd kiegészítőnek, ne csodaszernek.' },
+      { q: 'Honnan tudom, hová ragasszam?', a: 'Szakmai végzettséggel és személyes tapasztalattal rendelkezem, tehát nálam jó kezekben leszel.' },
     ],
     steps: [
       { t: 'Jelentkezés', d: 'Írj nekem az űrlapon, e-mailben vagy Viberen, és írd meg, hol érzed a panaszt.' },

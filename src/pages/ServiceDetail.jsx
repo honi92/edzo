@@ -87,8 +87,15 @@ export default function ServiceDetail() {
             <Reveal className="detail-meta">
               <Clock size={18} /> {s.duration}
             </Reveal>
+            {s.descTitle && (
+              <Reveal delay={0.05}>
+                <h2 className="detail-title">{s.descTitle}</h2>
+              </Reveal>
+            )}
             <Reveal delay={0.1}>
-              <p className="detail-desc">{s.description}</p>
+              {(Array.isArray(s.description) ? s.description : [s.description]).map((p) => (
+                <p key={p.slice(0, 30)} className="detail-desc">{p}</p>
+              ))}
             </Reveal>
             <Reveal delay={0.15}>
               <h3 className="h3-neon">{s.featured ? 'Minden csomagban' : 'Mit tartalmaz?'}</h3>
@@ -145,10 +152,50 @@ export default function ServiceDetail() {
 
       {s.slug === 'csoportos-edzesek' && <GymStickSection />}
 
+      {s.articles && (
+        <section className="section">
+          <div className="container">
+            <SectionTitle eyebrow="Tudnivalók" title="Amit érdemes tudni" />
+            <div className="info-articles">
+              {s.articles.map((a, i) => (
+                <Reveal key={a.title} delay={i * 0.08} className="info-card">
+                  <h3>
+                    <span className="info-icon"><Icon name={a.icon} size={22} /></span>
+                    {a.title}
+                  </h3>
+                  {a.text?.map((p) => <p key={p.slice(0, 30)}>{p}</p>)}
+                  {a.list && (
+                    <ul className="info-list">
+                      {a.list.map((l) => (
+                        <li key={l.b}>
+                          <Check size={18} strokeWidth={3} />
+                          <span><strong>{l.b}:</strong> {l.t}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {a.after && <p className="info-after">{a.after}</p>}
+                  {a.highlight && (
+                    <p className="info-highlight">
+                      {a.highlight} <Link to={`/kapcsolat?csomag=${s.slug}`}>Írj nekem →</Link>
+                    </p>
+                  )}
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {s.infographic && (
         <section className="section section-alt">
           <div className="container">
-            <SectionTitle eyebrow="Tapaszszínek" title="Melyik színt mire szokás használni?" />
+            <SectionTitle eyebrow="Tapaszszínek" title={s.infographic.title || 'Melyik színt mire szokás használni?'} />
+            {s.infographic.text && (
+              <Reveal className="info-colors">
+                {s.infographic.text.map((p) => <p key={p.slice(0, 30)}>{p}</p>)}
+              </Reveal>
+            )}
             <Reveal>
               <img className="infographic" src={img(s.infographic.src)} alt={s.infographic.alt} loading="lazy" />
             </Reveal>
@@ -207,7 +254,7 @@ export default function ServiceDetail() {
                 <PriceTable key={t.title} {...t} />
               ))}
             </div>
-            <p className="price-note">{PRICE_NOTE}</p>
+            <p className="price-note">{s.priceNote || PRICE_NOTE}</p>
           </div>
         </section>
       )}

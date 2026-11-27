@@ -56,7 +56,7 @@ export const routes = [
   {
     path: '/arak',
     title: 'Árak – személyi edzés, csomagok, csoportos és céges edzés | HN Personal Training',
-    description: 'Teljes árlista: ingyenes konzultáció, 10 000 Ft-os személyi edzés, bérletek, 1 és 3 hónapos Alap, Komplex, Prémium, VIP csomagok, páros, csoportos és céges árak.',
+    description: 'Teljes árlista: ingyenes konzultáció, 10 000 Ft-os személyi edzés, bérletek, 1 és 3 hónapos Alap, Komplex, Prémium, VIP csomagok, páros, csoportos és céges árak, kineziológiai tapaszolás 3 000 Ft-tól.',
   },
   {
     path: '/ajandekutalvany',

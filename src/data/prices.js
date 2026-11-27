@@ -113,6 +113,16 @@ export const priceCategories = [
     ],
   },
   {
+    key: 'tapaszolas',
+    label: 'Tapaszolás',
+    title: 'Kineziológiai tapaszolás',
+    sub: 'Felhelyezés területenként · több terület egyszerre kedvezménnyel',
+    tables: svc('kineziologiai-tapaszolas').priceTables,
+    notes: ['A második és minden további terület 1 000 Ft-tal olcsóbb.'],
+    priceNote: svc('kineziologiai-tapaszolas').priceNote,
+    link: { to: '/szolgaltatasok/kineziologiai-tapaszolas', label: 'Mi az a kineziológiai tapasz?' },
+  },
+  {
     key: 'ceges',
     label: 'Céges',
     title: 'Céges személyi edzés',

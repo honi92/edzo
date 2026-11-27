@@ -340,6 +340,24 @@ html.menu-lock .fab { display: none; }
 .detail-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 70px; align-items: start; }
 .detail-meta { display: inline-flex; align-items: center; gap: 10px; color: var(--pink); font-weight: 700; border: 1px solid var(--line); padding: 8px 18px; border-radius: 999px; font-size: 0.88rem; margin-bottom: 24px; }
 .detail-desc { font-size: 1.12rem; color: #ddd3e0; margin-bottom: 20px; }
+.detail-title { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; margin-bottom: 16px; }
+/* Tudnivalók kártyák (pl. kineziológiai tapaszolás) */
+.info-articles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.info-card { display: grid; gap: 12px; align-content: start; padding: 26px 26px 22px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(160deg, #1d0412, var(--card) 60%); }
+.info-card h3 { display: flex; align-items: center; gap: 12px; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 1.7rem; letter-spacing: 0.02em; }
+.info-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--pink); color: var(--pink); box-shadow: 0 0 14px rgba(255, 31, 143, 0.35); flex-shrink: 0; }
+.info-card p { color: #ddd3e0; }
+.info-list { list-style: none; display: grid; gap: 10px; }
+.info-list li { display: flex; gap: 10px; align-items: flex-start; color: #ddd3e0; }
+.info-list li svg { color: var(--pink); flex-shrink: 0; margin-top: 3px; }
+.info-list strong { color: #fff; }
+.info-after { padding: 12px 14px; border-left: 3px solid var(--pink); background: rgba(255, 31, 143, 0.06); border-radius: 0 10px 10px 0; font-style: italic; }
+.info-highlight { font-weight: 800; color: var(--pink) !important; text-shadow: 0 0 10px rgba(255, 31, 143, 0.4); }
+.info-highlight a { margin-left: 6px; color: #fff; text-decoration: underline; text-decoration-color: var(--pink); }
+.info-colors { max-width: 900px; display: grid; gap: 12px; margin-bottom: 26px; color: #ddd3e0; font-size: 1.05rem; }
+@media (max-width: 900px) {
+  .info-articles { grid-template-columns: 1fr; }
+}
 .h3-neon { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 2rem; margin-top: 30px; color: var(--pink); text-shadow: var(--glow); }
 .detail-side { position: sticky; top: 110px; display: grid; gap: 24px; }
 .price-card { padding: 36px 30px; border-radius: 22px; background: linear-gradient(160deg, #2a0618, var(--card) 60%); border: 1px solid var(--pink); box-shadow: var(--glow); display: grid; gap: 14px; justify-items: start; }
