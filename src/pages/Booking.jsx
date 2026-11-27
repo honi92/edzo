@@ -131,7 +131,13 @@ export default function Booking() {
         eyebrow="Online foglalás"
         title="Foglalj"
         script="időpontot!"
-        sub="Válaszd ki az órát, és foglald le a helyed pár kattintással – Google-fiókkal vagy e-mail-címmel."
+        sub={
+          <>
+            Válaszd ki az órát, és foglald le a helyed pár kattintással:
+            <br />– Google-fiókkal, vagy
+            <br />– e-mail-címmel
+          </>
+        }
         aside={<HeroCalendar />}
       />
 
