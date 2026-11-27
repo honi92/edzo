@@ -1063,8 +1063,29 @@ span.auth-btn { border-color: transparent; background: none; }
 .bk-howto-head strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 1.5rem; letter-spacing: 0.02em; }
 .bk-howto-head p { color: #ddd3e0; font-size: 0.92rem; }
 .bk-howto-head .bk-login { flex-shrink: 0; background: var(--pink); border-color: var(--pink); box-shadow: 0 0 16px rgba(255, 31, 143, 0.45); }
-.bk-howto-video { display: flex; justify-content: center; margin-top: 18px; }
+.bk-howto-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 20px; }
+.bk-howto-video { display: flex; justify-content: center; }
 .bk-howto-video video { width: min(360px, 100%); aspect-ratio: 780 / 1688; max-height: 80vh; border-radius: 18px; border: 1px solid var(--line); background: #000; box-shadow: var(--glow); }
+.bk-howto-side { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.bk-howto-side-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+.bk-howto-side-head strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 1.4rem; letter-spacing: 0.02em; }
+.bk-howto-hint { color: var(--muted); font-size: 0.92rem; padding: 14px 16px; border-radius: 14px; border: 1px dashed var(--line); }
+.bk-howto-steps { list-style: none; display: grid; gap: 8px; max-height: calc(min(80vh, 779px) - 50px); overflow-y: auto; padding: 2px 6px 2px 2px; position: relative; }
+.bk-howto-steps button { width: 100%; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; text-align: left; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.35); cursor: pointer; transition: border-color 0.3s, background 0.3s, box-shadow 0.3s; }
+.bk-howto-steps button:hover { border-color: var(--line); }
+.bk-howto-steps .n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 800; font-size: 0.85rem; border: 1.5px solid var(--pink); color: var(--pink); }
+.bk-howto-steps .txt { font-size: 0.95rem; line-height: 1.45; color: #ddd3e0; padding-top: 4px; }
+.bk-howto-steps .txt b { color: #fff; }
+.bk-howto-steps li.done .n { background: rgba(255, 31, 143, 0.2); }
+.bk-howto-steps li.done .txt { color: var(--muted); }
+.bk-howto-steps li.active button { border-color: var(--pink); background: rgba(255, 31, 143, 0.12); box-shadow: 0 0 18px rgba(255, 31, 143, 0.35); }
+.bk-howto-steps li.active .n { background: var(--pink); color: #fff; box-shadow: var(--glow); }
+.bk-howto-steps li.active .txt { color: #fff; }
+@media (max-width: 900px) {
+  /* Telefonon / tableten a lépések a videó alá kerülnek. */
+  .bk-howto-body { grid-template-columns: 1fr; gap: 18px; }
+  .bk-howto-steps { max-height: 60vh; }
+}
 
 /* ---------- Foglalás – bérletek, várólista, megerősítés ---------- */
 .bk-verify { display: flex; gap: 14px; align-items: flex-start; padding: 18px 22px; margin-bottom: 30px; border-radius: 18px; border: 1.5px solid #ffb547; background: rgba(255, 181, 71, 0.08); }

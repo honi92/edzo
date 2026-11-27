@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import {
   CalendarCheck, CalendarPlus, Clock, MapPin, Users, User, LogIn, X, CheckCircle2, Wallet, CalendarX, Ticket,
-  BellRing, BellOff, MailWarning, Ban, PlayCircle,
+  BellRing, BellOff, MailWarning, Ban, PlayCircle, Check,
 } from 'lucide-react'
 import Page from '../components/Page'
 import PageHero from '../components/PageHero'
@@ -318,9 +318,57 @@ export default function Booking() {
   )
 }
 
+// A videó lépései: t = hányadik másodpercnél kezdődik a lépés a videóban (public/video/igy-foglalj-idopontot.mp4).
+// Ha a videó újra készül, ezeket az időpontokat is frissíteni kell.
+const VIDEO_STEPS = [
+  { t: 16, text: <>Nyisd meg a <b>honiedzo.hu</b> oldalt.</> },
+  { t: 21, text: <>Telefonon koppints a jobb felső <b>☰ menüre</b>. (Számítógépen ez kimarad.)</> },
+  { t: 27, text: <>Kattints a <b>FOGLALÁS</b> menüpontra.</> },
+  { t: 40, text: <>Lent, napokra bontva látod az órákat és a <b>szabad helyeket</b>.</> },
+  { t: 56, text: <>Válaszd ki az órát, és kattints a <b>„Foglalok”</b> gombra.</> },
+  { t: 62, text: <>Lépj be: <b>„Folytatás Google-fiókkal”</b> – vagy kattints a <b>„Regisztrálj”</b> feliratra.</> },
+  { t: 78, text: <>Regisztrációnál írd be a <b>neved, e-mail-címed, jelszavad</b>, pipáld be a feltételeket → <b>„Regisztrálok”</b>.</> },
+  { t: 98, text: <>Nyisd meg a kapott <b>megerősítő levelet</b>, és kattints a benne lévő linkre.</> },
+  { t: 119, text: <>Gyere vissza az oldalra → <b>„Megerősítettem”</b>.</> },
+  { t: 129, text: <>A foglalásnál írd be a <b>telefonszámod</b> (a neved már ott van).</> },
+  { t: 140, badge: 'i', text: <><b>Fizetés:</b> bérletből, vagy az órán / átutalással.</> },
+  { t: 148, text: <>Pipáld be a feltételeket → <b>„Foglalás véglegesítése”</b>.</> },
+  { t: 156, badge: '✓', text: <><b>Kész!</b> A visszaigazolást e-mailben is megkapod.</> },
+  { t: 167, text: <>Fent, a <b>„Foglalásaim”</b> alatt látod az időpontod. A <b>„Naptár”</b> gombbal elmentheted.</> },
+  { t: 176, text: <>Lemondás: <b>„Lemondás”</b> gomb – legkésőbb <b>24 órával</b> az óra előtt ingyenes.</> },
+]
+// Sorszámok úgy, mint a videó feliratain (a jelvényes – ℹ, ✓ – lépések nem kapnak számot).
+{
+  let n = 0
+  for (const s of VIDEO_STEPS) s.num = s.badge ? s.badge : String(++n)
+}
+
 // Oktatóvideó első foglalóknak. Csak lejátszáskor töltődik le (saját tárhelyről, süti nélkül).
+// Mellette (telefonon alatta) a lépések a videóval együtt, egyesével jelennek meg.
 function HowToVideo() {
   const [open, setOpen] = useState(false)
+  const [time, setTime] = useState(0)
+  const [showAll, setShowAll] = useState(false)
+  const videoRef = useRef(null)
+  const listRef = useRef(null)
+  const current = VIDEO_STEPS.reduce((acc, s, i) => (time >= s.t ? i : acc), -1)
+
+  // Az aktuális lépés maradjon látható a listában (csak a listát görgetjük, az oldalt nem).
+  useEffect(() => {
+    const list = listRef.current
+    const el = list?.querySelector('.active')
+    if (!list || !el) return
+    const top = el.offsetTop - list.clientHeight / 2 + el.clientHeight / 2
+    list.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+  }, [current])
+
+  const seek = (t) => {
+    const v = videoRef.current
+    if (!v) return
+    v.currentTime = t + 0.2
+    v.play().catch(() => {})
+  }
+
   return (
     <div className={`bk-howto ${open ? 'open' : ''}`}>
       <div className="bk-howto-head">
@@ -334,16 +382,54 @@ function HowToVideo() {
         </div>
       </div>
       {open && (
-        <div className="bk-howto-video">
-          <video
-            src="/video/igy-foglalj-idopontot.mp4"
-            poster="/video/igy-foglalj-idopontot-borito.jpg"
-            controls
-            autoPlay
-            playsInline
-            preload="metadata"
-            aria-label="Oktatóvideó: így foglalj időpontot"
-          />
+        <div className="bk-howto-body">
+          <div className="bk-howto-video">
+            <video
+              ref={videoRef}
+              src="/video/igy-foglalj-idopontot.mp4"
+              poster="/video/igy-foglalj-idopontot-borito.jpg"
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+              aria-label="Oktatóvideó: így foglalj időpontot"
+              onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+              onSeeked={(e) => setTime(e.currentTarget.currentTime)}
+            />
+          </div>
+          <div className="bk-howto-side">
+            <div className="bk-howto-side-head">
+              <strong>Lépésről lépésre</strong>
+              <button className="bk-link-btn" onClick={() => setShowAll((s) => !s)}>
+                {showAll ? 'Csak az eddigi lépések' : 'Összes lépés mutatása'}
+              </button>
+            </div>
+            {current < 0 && !showAll && (
+              <p className="bk-howto-hint">A videó elindulása után itt jelennek meg egymás alatt a lépések – mit hova kell kattintanod.</p>
+            )}
+            <ol className="bk-howto-steps" ref={listRef}>
+              <AnimatePresence initial={false}>
+                {VIDEO_STEPS.map((s, i) =>
+                  showAll || i <= current ? (
+                    <motion.li
+                      key={i}
+                      layout
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.35 }}
+                      className={i === current ? 'active' : i < current ? 'done' : ''}
+                    >
+                      <button onClick={() => seek(s.t)} title="Ugrás erre a részre a videóban">
+                        <span className="n">{i < current ? <Check size={14} /> : s.num}</span>
+                        <span className="txt">{s.text}</span>
+                      </button>
+                    </motion.li>
+                  ) : null,
+                )}
+              </AnimatePresence>
+            </ol>
+          </div>
         </div>
       )}
     </div>
