@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'motion/react'
+import { motion } from 'motion/react'
 import { Target, UserRound, HeartPulse, Zap, Building2, Gift, BellRing } from 'lucide-react'
 import Page from '../components/Page'
 import SplitText from '../components/SplitText'
@@ -24,34 +23,17 @@ const features = [
   { icon: Zap, label: 'Tartós eredmények' },
 ]
 
-// Mobilon nincs parallax: a szöveg és a gombok fixen a fotó felett maradnak görgetéskor.
-function useIsMobile(query = '(max-width: 900px)') {
-  const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
-  useEffect(() => {
-    const mq = window.matchMedia(query)
-    const on = () => setMobile(mq.matches)
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [query])
-  return mobile
-}
-
+// A fejléc tartalma görgetéskor fixen a helyén marad (nincs parallax / elhalványulás),
+// így nem csúszik rá a következő sávra – sem asztali gépen, sem telefonon.
 function Hero() {
-  const ref = useRef(null)
-  const mobile = useIsMobile()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '25%'])
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '60%'])
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0])
-
   return (
-    <section className="hero" ref={ref}>
+    <section className="hero">
       <div className="hero-bg" aria-hidden>
         <span className="neon-floor" />
       </div>
       <Particles count={26} icons />
 
-      <motion.div className="hero-img" style={mobile ? undefined : { y: imgY }}>
+      <div className="hero-img">
         <motion.div
           className="hero-ring"
           animate={{ rotate: 360 }}
@@ -64,9 +46,9 @@ function Hero() {
           animate={{ opacity: 1, scale: 1, x: 0 }}
           transition={{ duration: 1.4, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
         />
-      </motion.div>
+      </div>
 
-      <motion.div className="container hero-content" style={mobile ? undefined : { y: textY, opacity: fade }}>
+      <div className="container hero-content">
         <motion.div
           className="eyebrow"
           initial={{ opacity: 0, x: -40 }}
@@ -126,7 +108,7 @@ function Hero() {
           <NeonButton to="/kapcsolat" size="lg">Kezdd el most</NeonButton>
           <NeonButton to="/szolgaltatasok" variant="ghost" size="lg">Szolgáltatások</NeonButton>
         </motion.div>
-      </motion.div>
+      </div>
 
       <motion.div
         className="hero-script"

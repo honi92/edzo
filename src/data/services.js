@@ -253,6 +253,8 @@ export const services = [
     short:
       'Kinesiology-tape felhelyezés okleveles terapeutától: rugalmas tapasz, amely mozgás közben is támogatja az izmokat és az ízületeket – edzés, sport vagy a mindennapok mellé.',
     image: 'kinezio-kartya.jpg',
+    // A részletes oldalon az árkártya alatti fotó (Pexels, Maksim Goncharenok – szabadon felhasználható).
+    detailImage: { src: 'kinezio-sporttapasz.jpg', alt: 'Sportoló rózsaszín és fekete kineziológiai tapasszal a karján és a térdén', pos: 'center 35%' },
     heroImage: 'p9698.jpg',
     heroPos: 'center 4%',
     heroPosMobile: 'center top',

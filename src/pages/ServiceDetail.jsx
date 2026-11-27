@@ -149,7 +149,13 @@ export default function ServiceDetail() {
                 </NeonButton>
               )}
             </TiltCard>
-            <motion.img className="detail-photo" src={img(s.image)} alt="" whileHover={{ scale: 1.03, rotate: 1 }} />
+            <motion.img
+              className="detail-photo"
+              src={img(s.detailImage?.src || s.image)}
+              alt={s.detailImage?.alt || ''}
+              style={s.detailImage?.pos ? { objectPosition: s.detailImage.pos } : undefined}
+              whileHover={{ scale: 1.03, rotate: 1 }}
+            />
           </Reveal>
         </div>
       </section>
