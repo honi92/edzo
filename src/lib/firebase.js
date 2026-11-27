@@ -12,7 +12,9 @@ import { getFunctions, httpsCallable } from 'firebase/functions'
 
 const firebaseConfig = {
   apiKey: 'AIzaSyCVEAGMdaxcTC_5-UtBwTJyVfHaf6nDXII',
-  authDomain: 'edzo-b2e30.firebaseapp.com',
+  // Saját bejelentkező cím: így a Google-ablakban „Tovább ide: belepes.honiedzo.hu” látszik.
+  // (Firebase Hosting egyéni domain, CNAME → edzo-b2e30.web.app; Google Cloudban engedélyezett redirect URI.)
+  authDomain: 'belepes.honiedzo.hu',
   projectId: 'edzo-b2e30',
   storageBucket: 'edzo-b2e30.firebasestorage.app',
   messagingSenderId: '1056674234042',
