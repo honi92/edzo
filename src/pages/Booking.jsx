@@ -318,7 +318,7 @@ export default function Booking() {
   )
 }
 
-// A videó lépései: t = hányadik másodpercnél kezdődik a lépés a videóban (public/video/igy-foglalj-idopontot.mp4).
+// A videó lépései: t = hányadik másodpercnél kezdődik a lépés a videóban (public/video/igy-foglalj-idopontot-v2.mp4).
 // Az időpontok a felvételkor automatikusan feljegyzett lépésjelölőkből (result.json → markers) származnak;
 // ha a videó újra készül, ezeket is frissíteni kell.
 const VIDEO_STEPS = [
@@ -387,8 +387,8 @@ function HowToVideo() {
           <div className="bk-howto-video">
             <video
               ref={videoRef}
-              src="/video/igy-foglalj-idopontot.mp4"
-              poster="/video/igy-foglalj-idopontot-borito.jpg"
+              src="/video/igy-foglalj-idopontot-v2.mp4"
+              poster="/video/igy-foglalj-idopontot-v2-borito.jpg"
               controls
               autoPlay
               playsInline
