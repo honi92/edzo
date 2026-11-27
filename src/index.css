@@ -947,7 +947,8 @@ span.auth-btn { border-color: transparent; background: none; }
 .bk-dialog-slot span { color: var(--muted); font-size: 0.88rem; display: inline-flex; align-items: center; gap: 5px; }
 .bk-close { position: absolute; top: 14px; right: 14px; color: var(--muted); cursor: pointer; padding: 6px; }
 .bk-close:hover { color: var(--pink); }
-.bk-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 320; width: max-content; max-width: calc(100vw - 32px); display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 16px; background: rgba(15, 12, 19, 0.97); border: 1px solid var(--pink); box-shadow: var(--glow); font-size: 0.92rem; }
+/* Középre igazítás transform nélkül: az animáció a transformot használja, és felülírná a translateX(-50%)-ot. */
+.bk-toast { position: fixed; left: 16px; right: 16px; margin: 0 auto; bottom: 24px; z-index: 320; width: fit-content; max-width: 560px; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 16px; background: rgba(15, 12, 19, 0.97); border: 1px solid var(--pink); box-shadow: var(--glow); font-size: 0.92rem; }
 .bk-toast.ok > svg:first-child { color: #5dffa8; flex-shrink: 0; }
 .bk-toast.err > svg:first-child { color: #ff6b8b; flex-shrink: 0; }
 .bk-toast button { color: var(--muted); cursor: pointer; }
@@ -1157,7 +1158,13 @@ span.auth-btn { border-color: transparent; background: none; }
   .bk-slot-action { justify-content: space-between; }
   .bk-dialog { padding: 28px 20px; }
   .bk-mine { padding: 18px 14px; }
-  .bk-mine-item { flex-wrap: wrap; }
+  /* Telefonon a szöveg teljes szélességű, a Naptár / Lemondás gombok alá kerülnek. */
+  .bk-mine-item { flex-wrap: wrap; gap: 8px 12px; }
+  .bk-mine-item .bk-mine-text { flex: 1 1 calc(100% - 40px); }
+  .bk-mine-item .bk-link-btn { margin-left: 32px; }
+  .bk-mine-item .bk-link-btn + .bk-link-btn { margin-left: 8px; }
+  /* A visszajelzés ne takarja az „Ingyenes konzultáció” gombot. */
+  .bk-toast { bottom: 78px; }
   .adm-grid { grid-template-columns: 1fr; }
   .adm-repeat { padding-left: 0; }
   .adm-weeknav strong { min-width: 0; font-size: 0.9rem; }
