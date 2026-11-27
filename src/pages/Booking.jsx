@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import {
   CalendarCheck, CalendarPlus, Clock, MapPin, Users, User, LogIn, X, CheckCircle2, Wallet, CalendarX, Ticket,
-  BellRing, BellOff, MailWarning, Ban,
+  BellRing, BellOff, MailWarning, Ban, PlayCircle,
 } from 'lucide-react'
 import Page from '../components/Page'
 import PageHero from '../components/PageHero'
@@ -151,6 +151,8 @@ export default function Booking() {
               </span>
             </div>
           </div>
+
+          <HowToVideo />
 
           {user && !verified && <VerifyBanner user={user} refresh={refresh} onToast={setToast} />}
 
@@ -305,6 +307,38 @@ export default function Booking() {
         )}
       </AnimatePresence>
     </Page>
+  )
+}
+
+// Oktatóvideó első foglalóknak. Csak lejátszáskor töltődik le (saját tárhelyről, süti nélkül).
+function HowToVideo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className={`bk-howto ${open ? 'open' : ''}`}>
+      <div className="bk-howto-head">
+        <PlayCircle size={34} />
+        <div>
+          <strong>Először foglalsz?</strong>
+          <p>Nézd meg a rövid videót: lépésről lépésre megmutatom, hogyan foglalj telefonon vagy számítógépen.</p>
+          <button className="bk-login" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+            {open ? <><X size={18} /> Bezárás</> : <><PlayCircle size={18} /> Videó lejátszása</>}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <div className="bk-howto-video">
+          <video
+            src="/video/igy-foglalj-idopontot.mp4"
+            poster="/video/igy-foglalj-idopontot-borito.jpg"
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
+            aria-label="Oktatóvideó: így foglalj időpontot"
+          />
+        </div>
+      )}
+    </div>
   )
 }
 

@@ -1043,6 +1043,18 @@ span.auth-btn { border-color: transparent; background: none; }
 .auth-switch button { cursor: pointer; color: var(--muted); }
 .auth-switch button:hover, .auth-switch strong { color: var(--pink); }
 
+/* ---------- Foglalás – oktatóvideó ---------- */
+.bk-howto { margin-bottom: 30px; padding: 18px 22px; border-radius: 20px; border: 1.5px solid var(--pink); background: linear-gradient(135deg, rgba(255, 31, 143, 0.14), rgba(255, 31, 143, 0.03)); box-shadow: 0 0 22px rgba(255, 31, 143, 0.2); }
+.bk-howto-head { display: flex; align-items: flex-start; gap: 16px; }
+.bk-howto-head > svg { color: var(--pink); flex-shrink: 0; filter: drop-shadow(0 0 8px var(--pink)); margin-top: 2px; }
+.bk-howto-head > div { flex: 1; min-width: 0; display: grid; gap: 4px; justify-items: start; }
+.bk-howto-head .bk-login { margin-top: 10px; }
+.bk-howto-head strong { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 1.5rem; letter-spacing: 0.02em; }
+.bk-howto-head p { color: #ddd3e0; font-size: 0.92rem; }
+.bk-howto-head .bk-login { flex-shrink: 0; background: var(--pink); border-color: var(--pink); box-shadow: 0 0 16px rgba(255, 31, 143, 0.45); }
+.bk-howto-video { display: flex; justify-content: center; margin-top: 18px; }
+.bk-howto-video video { width: min(360px, 100%); aspect-ratio: 780 / 1688; max-height: 80vh; border-radius: 18px; border: 1px solid var(--line); background: #000; box-shadow: var(--glow); }
+
 /* ---------- Foglalás – bérletek, várólista, megerősítés ---------- */
 .bk-verify { display: flex; gap: 14px; align-items: flex-start; padding: 18px 22px; margin-bottom: 30px; border-radius: 18px; border: 1.5px solid #ffb547; background: rgba(255, 181, 71, 0.08); }
 .bk-verify > svg { color: #ffb547; flex-shrink: 0; }
@@ -1156,6 +1168,9 @@ span.auth-btn { border-color: transparent; background: none; }
 @media (max-width: 600px) {
   .bk-slot { grid-template-columns: 1fr; }
   .bk-slot-action { justify-content: space-between; }
+  .bk-howto { padding: 16px; }
+  .bk-howto-head { gap: 12px; }
+  .bk-howto-head .bk-login { width: 100%; justify-content: center; }
   .bk-dialog { padding: 28px 20px; }
   .bk-mine { padding: 18px 14px; }
   /* Telefonon a szöveg teljes szélességű, a Naptár / Lemondás gombok alá kerülnek. */
