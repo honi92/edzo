@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
-import { Check, Plus, Clock, CalendarClock } from 'lucide-react'
+import { Check, Plus, Clock, CalendarClock, Mail } from 'lucide-react'
+import BrandIcon from '../components/BrandIcon'
 import Page from '../components/Page'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
@@ -22,7 +23,11 @@ import {
   PRICE_NOTE,
   oneMonthPrices,
   couplePrices,
+  CONTACT,
 } from '../data/services'
+
+// E-mail link előre kitöltött tárggyal (pl. tapaszolás jelentkezéshez).
+const mailtoFor = (s) => `mailto:${CONTACT.email}?subject=${encodeURIComponent(s.applyVia?.subject || s.title)}`
 
 // Régi, megosztott linkek átirányítása az új csomagoldalra.
 const legacy = { 'komplex-3-honapos-program': '3-honapos-csomagok', 'extra-3-honapos-csomag': '3-honapos-csomagok' }
@@ -129,9 +134,20 @@ export default function ServiceDetail() {
               <div className="price">{s.price}</div>
               <p className="muted">{s.priceSub}</p>
               {s.availableFrom && <p className="price-available">{s.availableFrom}</p>}
-              <NeonButton to={`/kapcsolat?csomag=${s.slug}`} size="lg">
-                {s.slug === 'konzultacio' ? 'Időpontot kérek' : 'Jelentkezem'}
-              </NeonButton>
+              {s.applyVia ? (
+                <div className="apply-buttons">
+                  <NeonButton href={mailtoFor(s)} size="lg">
+                    <Mail size={16} /> Jelentkezés e-mailben
+                  </NeonButton>
+                  <NeonButton href={CONTACT.instagram} variant="ghost" external>
+                    <BrandIcon name="instagram" size={16} /> Írj Instagramon
+                  </NeonButton>
+                </div>
+              ) : (
+                <NeonButton to={`/kapcsolat?csomag=${s.slug}`} size="lg">
+                  {s.slug === 'konzultacio' ? 'Időpontot kérek' : 'Jelentkezem'}
+                </NeonButton>
+              )}
             </TiltCard>
             <motion.img className="detail-photo" src={img(s.image)} alt="" whileHover={{ scale: 1.03, rotate: 1 }} />
           </Reveal>
@@ -183,7 +199,8 @@ export default function ServiceDetail() {
                   {a.after && <p className="info-after">{a.after}</p>}
                   {a.highlight && (
                     <p className="info-highlight">
-                      {a.highlight} <Link to={`/kapcsolat?csomag=${s.slug}`}>Írj nekem →</Link>
+                      {a.highlight}{' '}
+                      {s.applyVia ? <a href={mailtoFor(s)}>Írj nekem →</a> : <Link to={`/kapcsolat?csomag=${s.slug}`}>Írj nekem →</Link>}
                     </p>
                   )}
                 </Reveal>
@@ -261,6 +278,35 @@ export default function ServiceDetail() {
               ))}
             </div>
             <p className="price-note">{s.priceNote || PRICE_NOTE}</p>
+          </div>
+        </section>
+      )}
+
+      {s.applyVia && (
+        <section className="section section-alt">
+          <div className="container">
+            <Reveal className="booking-soon apply-box">
+              <motion.span
+                className="booking-icon"
+                animate={{ rotate: [0, -8, 8, 0] }}
+                transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 1 }}
+              >
+                <Mail size={44} />
+              </motion.span>
+              <div>
+                {s.availableFrom && <span className="soon-badge">{s.availableFrom}</span>}
+                <h3>Jelentkezés e-mailben vagy Instagramon</h3>
+                <p>{s.applyVia.text}</p>
+                <p className="apply-contacts">
+                  <a href={mailtoFor(s)}><Mail size={15} /> {CONTACT.email}</a>
+                  <a href={CONTACT.instagram} target="_blank" rel="noreferrer"><BrandIcon name="instagram" size={15} /> @honiedzo</a>
+                </p>
+              </div>
+              <div className="apply-buttons">
+                <NeonButton href={mailtoFor(s)}>E-mail</NeonButton>
+                <NeonButton href={CONTACT.instagram} variant="ghost" external>Instagram</NeonButton>
+              </div>
+            </Reveal>
           </div>
         </section>
       )}

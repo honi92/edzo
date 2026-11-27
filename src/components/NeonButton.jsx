@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring } from 'motion/react'
 import { ChevronRight } from 'lucide-react'
 
 // Mágneses gomb: a kurzor felé húzódik, hover-re fényes csík fut át rajta.
-export default function NeonButton({ to, href, children, variant = 'solid', size = 'md', onClick, type, disabled }) {
+export default function NeonButton({ to, href, children, variant = 'solid', size = 'md', onClick, type, disabled, external = false }) {
   const ref = useRef(null)
   const x = useSpring(useMotionValue(0), { stiffness: 250, damping: 15 })
   const y = useSpring(useMotionValue(0), { stiffness: 250, damping: 15 })
@@ -38,7 +38,7 @@ export default function NeonButton({ to, href, children, variant = 'solid', size
       {to ? (
         <Link to={to} {...props}>{inner}</Link>
       ) : href ? (
-        <a href={href} {...props}>{inner}</a>
+        <a href={href} {...props} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>{inner}</a>
       ) : (
         <button type={type || 'button'} disabled={disabled} {...props}>{inner}</button>
       )}

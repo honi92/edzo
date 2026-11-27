@@ -23,7 +23,8 @@ export const CANCEL_HOURS = 24
 export const TZ = 'Europe/Budapest'
 export const START_WITHIN_DAYS = 30
 
-export const KINDS = { group: 'Csoportos óra', personal: 'Személyi edzés', tape: 'Kineziológiai tapaszolás' }
+// (A kineziológiai tapaszolás nem foglalható naptárból – jelentkezés e-mailben / Instagramon.)
+export const KINDS = { group: 'Csoportos óra', personal: 'Személyi edzés' }
 export const SCOPES = {
   group: 'Csoportos bérlet',
   personal: 'Egyéni személyi bérlet',
@@ -41,8 +42,6 @@ export const PRESETS = [
   { title: 'Személyi edzés', kind: 'personal', passScope: 'personal', capacity: 1, min: 0, duration: 60 },
   { title: 'Páros személyi edzés', kind: 'personal', passScope: 'pair', capacity: 2, min: 0, duration: 60 },
   { title: 'Ingyenes konzultáció', kind: 'personal', passScope: 'none', capacity: 1, min: 0, duration: 45 },
-  // 2026. december 1-től: bérlet nélkül, fizetés a helyszínen (az ár a felhelyezett területektől függ).
-  { title: 'Kineziológiai tapaszolás', kind: 'tape', passScope: 'onsite', capacity: 1, min: 0, duration: 30 },
 ]
 
 // Bérlettípusok az árlista és az ÁSZF alapján (érvényesség az első alkalomtól; 30 napon belül meg kell kezdeni).

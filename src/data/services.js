@@ -268,9 +268,11 @@ export const services = [
     price: '3 000 Ft-tól',
     priceSub: 'területtől függően · több terület egyszerre kedvezménnyel',
     availableFrom: '2026. december 1-től elérhető',
-    booking: true,
-    bookingText:
-      'Válassz szabad időpontot a tapaszolásra, és foglald le pár kattintással Google-fiókkal vagy e-mail-címmel. Fizetés a helyszínen vagy átutalással.',
+    // Nem foglalható naptárból: jelentkezés e-mailben vagy Instagramon.
+    applyVia: {
+      subject: 'Kineziológiai tapaszolás – jelentkezés',
+      text: 'Írd meg, melyik területre (pl. térd, váll, derék) szeretnéd a tapaszt, és mikor lenne jó neked – hamarosan válaszolok, és egyeztetünk egy időpontot.',
+    },
     duration: 'felmérés + felhelyezés · személyesen',
     descTitle: 'Mi az a kineziológiai tapasz?',
     description: [
@@ -371,7 +373,7 @@ export const services = [
       { q: 'Honnan tudom, hová ragasszam?', a: 'Szakmai végzettséggel és személyes tapasztalattal rendelkezem, tehát nálam jó kezekben leszel.' },
     ],
     steps: [
-      { t: 'Jelentkezés', d: 'Írj nekem az űrlapon, e-mailben vagy Viberen, és írd meg, hol érzed a panaszt.' },
+      { t: 'Jelentkezés', d: 'Írj nekem e-mailben (info@honiedzo.hu) vagy Instagramon (@honiedzo), és írd meg, hol érzed a panaszt.' },
       { t: 'Felmérés', d: 'Átbeszéljük a panaszt, megnézem a mozgást, és kiválasztjuk a technikát.' },
       { t: 'Felhelyezés', d: 'Felhelyezem a tapaszt, és elmondom, hogyan viseld és mikor vedd le.' },
     ],

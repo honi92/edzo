@@ -21,7 +21,6 @@ const FILTERS = [
   { v: 'all', l: 'Összes' },
   { v: 'group', l: 'Csoportos órák' },
   { v: 'personal', l: 'Személyi edzés' },
-  { v: 'tape', l: 'Tapaszolás' },
 ]
 
 export default function Booking() {
