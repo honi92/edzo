@@ -326,6 +326,15 @@ html.menu-lock .fab { display: none; }
 .page-hero-img.fit-contain { top: 96px; background-size: contain; filter: drop-shadow(0 0 40px rgba(255, 31, 143, 0.45)); }
 .page-hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0.75), transparent 140px), linear-gradient(transparent 70%, var(--bg)), linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 50%); }
 .page-hero-inner { position: relative; z-index: 2; }
+.page-hero-aside { position: absolute; z-index: 1; right: max(4%, calc((100vw - 1240px) / 2)); top: 50%; transform: translateY(-38%); width: min(440px, 34vw); pointer-events: none; }
+.hero-calendar { display: block; width: 100%; height: auto; overflow: visible; }
+@media (max-width: 900px) {
+  /* Kisebb képernyőn a naptár kicsiben, a cím mögött, jobb felül. */
+  .page-hero-aside { width: 150px; right: 4%; top: 108px; transform: none; opacity: 0.9; }
+}
+@media (max-width: 600px) {
+  .page-hero-aside { width: 112px; top: 96px; }
+}
 
 /* ---------- Detail ---------- */
 .detail-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 70px; align-items: start; }

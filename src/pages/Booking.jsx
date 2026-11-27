@@ -8,6 +8,7 @@ import {
 import Page from '../components/Page'
 import PageHero from '../components/PageHero'
 import NeonButton from '../components/NeonButton'
+import HeroCalendar from '../components/HeroCalendar'
 import { useAuth } from '../lib/auth'
 import {
   KINDS, CANCEL_HOURS, watchPublicSlots, watchMyBookings, watchMyPasses, watchMyWaitlist, joinWaitlist, leaveWaitlist,
@@ -131,6 +132,7 @@ export default function Booking() {
         title="Foglalj"
         script="időpontot!"
         sub="Válaszd ki az órát, és foglald le a helyed pár kattintással – Google-fiókkal vagy e-mail-címmel."
+        aside={<HeroCalendar />}
       />
 
       <section className="section bk-section">

@@ -7,10 +7,12 @@ import Particles from './Particles'
 // fit: 'contain' a háttér nélküli (kivágott) képekhez. lower: asztalon a menüsor alatt kezdődik a kép,
 // hogy a fej teteje ne takarodjon le.
 export default function PageHero({
-  eyebrow, title, script, scriptSmall, sub, image, imageMobile, pos = 'center top', posMobile, fit = 'cover', lower = false,
+  eyebrow, title, script, scriptSmall, sub, image, imageMobile, pos = 'center top', posMobile, fit = 'cover', lower = false, aside,
 }) {
   return (
-    <section className={`page-hero ${image ? 'has-img' : 'no-img'}`}>
+    <section className={`page-hero ${image ? 'has-img' : 'no-img'} ${aside ? 'has-aside' : ''}`}>
+      {/* aside: kép helyett díszítő elem a jobb oldalon (pl. a Foglalás oldal naptára) */}
+      {aside && <div className="page-hero-aside">{aside}</div>}
       {image && (
         <motion.div
           className={`page-hero-img fit-${fit} ${lower ? 'lower' : ''}`}
