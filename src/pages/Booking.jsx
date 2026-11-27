@@ -319,23 +319,24 @@ export default function Booking() {
 }
 
 // A videó lépései: t = hányadik másodpercnél kezdődik a lépés a videóban (public/video/igy-foglalj-idopontot.mp4).
-// Ha a videó újra készül, ezeket az időpontokat is frissíteni kell.
+// Az időpontok a felvételkor automatikusan feljegyzett lépésjelölőkből (result.json → markers) származnak;
+// ha a videó újra készül, ezeket is frissíteni kell.
 const VIDEO_STEPS = [
-  { t: 16, text: <>Nyisd meg a <b>honiedzo.hu</b> oldalt.</> },
-  { t: 21, text: <>Telefonon koppints a jobb felső <b>☰ menüre</b>. (Számítógépen ez kimarad.)</> },
-  { t: 27, text: <>Kattints a <b>FOGLALÁS</b> menüpontra.</> },
-  { t: 40, text: <>Lent, napokra bontva látod az órákat és a <b>szabad helyeket</b>.</> },
-  { t: 56, text: <>Válaszd ki az órát, és kattints a <b>„Foglalok”</b> gombra.</> },
-  { t: 62, text: <>Lépj be: <b>„Folytatás Google-fiókkal”</b> – vagy kattints a <b>„Regisztrálj”</b> feliratra.</> },
-  { t: 78, text: <>Regisztrációnál írd be a <b>neved, e-mail-címed, jelszavad</b>, pipáld be a feltételeket → <b>„Regisztrálok”</b>.</> },
-  { t: 98, text: <>Nyisd meg a kapott <b>megerősítő levelet</b>, és kattints a benne lévő linkre.</> },
-  { t: 119, text: <>Gyere vissza az oldalra → <b>„Megerősítettem”</b>.</> },
-  { t: 129, text: <>A foglalásnál írd be a <b>telefonszámod</b> (a neved már ott van).</> },
-  { t: 140, badge: 'i', text: <><b>Fizetés:</b> bérletből, vagy az órán / átutalással.</> },
-  { t: 148, text: <>Pipáld be a feltételeket → <b>„Foglalás véglegesítése”</b>.</> },
-  { t: 156, badge: '✓', text: <><b>Kész!</b> A visszaigazolást e-mailben is megkapod.</> },
-  { t: 167, text: <>Fent, a <b>„Foglalásaim”</b> alatt látod az időpontod. A <b>„Naptár”</b> gombbal elmentheted.</> },
-  { t: 176, text: <>Lemondás: <b>„Lemondás”</b> gomb – legkésőbb <b>24 órával</b> az óra előtt ingyenes.</> },
+  { t: 12.9, text: <>Nyisd meg a <b>honiedzo.hu</b> oldalt.</> },
+  { t: 16, text: <>Telefonon koppints a jobb felső <b>☰ menüre</b>. (Számítógépen ez kimarad.)</> },
+  { t: 24.9, text: <>Kattints a <b>FOGLALÁS</b> menüpontra.</> },
+  { t: 36.5, text: <>Lent, napokra bontva látod az órákat és a <b>szabad helyeket</b>.</> },
+  { t: 46.1, text: <>Válaszd ki az órát, és kattints a <b>„Foglalok”</b> gombra.</> },
+  { t: 55.4, text: <>Lépj be: <b>„Folytatás Google-fiókkal”</b> – vagy kattints a <b>„Regisztrálj”</b> feliratra.</> },
+  { t: 72, text: <>Regisztrációnál írd be a <b>neved, e-mail-címed, jelszavad</b>, pipáld be a feltételeket → <b>„Regisztrálok”</b>.</> },
+  { t: 113.8, text: <>Nyisd meg a kapott <b>megerősítő levelet</b>, és kattints a benne lévő linkre.</> },
+  { t: 132.3, text: <>Gyere vissza az oldalra → <b>„Megerősítettem”</b>.</> },
+  { t: 142.9, text: <>A foglalásnál írd be a <b>telefonszámod</b> (a neved már ott van).</> },
+  { t: 157.8, badge: 'i', text: <><b>Fizetés:</b> bérletből, vagy az órán / átutalással.</> },
+  { t: 165.6, text: <>Pipáld be a feltételeket → <b>„Foglalás véglegesítése”</b>.</> },
+  { t: 178.4, badge: '✓', text: <><b>Kész!</b> A visszaigazolást e-mailben is megkapod.</> },
+  { t: 187.3, text: <>Fent, a <b>„Foglalásaim”</b> alatt látod az időpontod. A <b>„Naptár”</b> gombbal elmentheted.</> },
+  { t: 196, text: <>Lemondás: <b>„Lemondás”</b> gomb – legkésőbb <b>24 órával</b> az óra előtt ingyenes.</> },
 ]
 // Sorszámok úgy, mint a videó feliratain (a jelvényes – ℹ, ✓ – lépések nem kapnak számot).
 {
