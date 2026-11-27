@@ -67,7 +67,9 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 
 /* split text */
 .split { display: inline; }
-.split-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.06em 0.04em 0.1em; margin: -0.06em -0.04em -0.1em; }
+/* Csak alul vágunk (onnan csúszik be a szó) – oldalt és felül nem, különben a dőlt írott betűk vége
+   (pl. a felkiáltójel) és a neon fény levágódik. */
+.split-mask { display: inline-block; overflow: visible; clip-path: inset(-0.6em -0.6em -0.15em -0.6em); vertical-align: bottom; padding: 0.06em 0.04em 0.1em; margin: -0.06em -0.04em -0.1em; }
 .split-word { display: inline-block; will-change: transform; }
 
 /* eyebrow */
