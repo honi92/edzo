@@ -32,8 +32,8 @@ export default function Privacy() {
 
       <h2>2/A. Bejelentkezés és online foglalás</h2>
       <ul>
-        <li><strong>Kezelt adatok:</strong> a Google-fiókod neve, e-mail címe, profilképe és azonosítója (Google-bejelentkezéskor), a foglaláskor megadott név, telefonszám és megjegyzés, a lefoglalt óra adatai és a foglalás időpontja.</li>
-        <li><strong>Cél:</strong> az online időpontfoglalás és lemondás biztosítása, a résztvevők nyilvántartása, kapcsolattartás az óra változása esetén.</li>
+        <li><strong>Kezelt adatok:</strong> a Google-fiókod neve, e-mail címe, profilképe és azonosítója (Google-bejelentkezéskor), illetve e-mailes regisztrációnál a neved, e-mail címed és a jelszavad titkosított lenyomata; a foglaláskor megadott név, telefonszám és megjegyzés; a lefoglalt és lemondott órák adatai és időpontjai; a bérleteid adatai (típus, alkalmak, érvényesség, fizetés állapota); várólistás feliratkozásaid.</li>
+        <li><strong>Cél:</strong> az online időpontfoglalás, lemondás és bérletnyilvántartás biztosítása, a résztvevők nyilvántartása, visszaigazoló és emlékeztető e-mailek küldése, kapcsolattartás az óra változása esetén.</li>
         <li><strong>Jogalap:</strong> a szerződés teljesítése, illetve megkötését megelőző lépések (GDPR 6. cikk (1) b) pont).</li>
         <li><strong>Időtartam:</strong> az óra időpontját követő 1 évig; a fiókhoz tartozó adatokat kérésre korábban is törlöm.</li>
       </ul>

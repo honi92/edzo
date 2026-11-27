@@ -1,14 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
-import { CalendarCheck, Clock, MapPin, Users, User, LogIn, X, CheckCircle2, Wallet, CalendarX } from 'lucide-react'
+import {
+  CalendarCheck, CalendarPlus, Clock, MapPin, Users, User, LogIn, X, CheckCircle2, Wallet, CalendarX, Ticket,
+  BellRing, BellOff, MailWarning, Ban,
+} from 'lucide-react'
 import Page from '../components/Page'
 import PageHero from '../components/PageHero'
 import NeonButton from '../components/NeonButton'
 import { useAuth } from '../lib/auth'
 import {
-  KINDS, CANCEL_HOURS, BookingError, watchPublicSlots, watchMyBookings, loadProfile, bookSlot, cancelMyBooking,
-  groupByDay, timeOf, dayOf, dateTimeOf, spotsLeft, canCancel, addDays,
+  KINDS, CANCEL_HOURS, watchPublicSlots, watchMyBookings, watchMyPasses, watchMyWaitlist, joinWaitlist, leaveWaitlist,
+  loadProfile, bookSlot, cancelMyBooking, groupByDay, timeOf, dayOf, dateOf, spotsLeft, canCancelFree, addDays, isActive,
+  passLeft, jokersLeft, passValid, pickPass, passScopeOf, googleCalendarUrl,
 } from '../lib/booking'
 
 const WEEKS_AHEAD = 6
@@ -19,14 +23,19 @@ const FILTERS = [
 ]
 
 export default function Booking() {
-  const { user, ready, login } = useAuth()
+  const { user, ready, login, refresh } = useAuth()
+  const [params, setParams] = useSearchParams()
   const [slots, setSlots] = useState(null)
   const [error, setError] = useState('')
   const [mine, setMine] = useState([])
+  const [passes, setPasses] = useState([])
+  const [waiting, setWaiting] = useState(new Set())
   const [filter, setFilter] = useState('all')
   const [selected, setSelected] = useState(null)
+  const [cancelling, setCancelling] = useState(null)
   const [pendingSlot, setPendingSlot] = useState(null)
   const [toast, setToast] = useState(null)
+  const verified = !!user?.emailVerified
 
   const range = useMemo(() => {
     const from = new Date()
@@ -46,44 +55,72 @@ export default function Booking() {
   useEffect(() => {
     if (!user) {
       setMine([])
+      setWaiting(new Set())
       return
     }
-    return watchMyBookings(user.uid, setMine, (e) => console.error(e))
+    const u1 = watchMyBookings(user.uid, setMine, (e) => console.error(e))
+    const u2 = watchMyWaitlist(user.uid, setWaiting, (e) => console.error(e))
+    return () => {
+      u1()
+      u2()
+    }
   }, [user])
 
-  // Ha bejelentkezés előtt kattintott egy órára, belépés után nyissuk meg a foglalást.
   useEffect(() => {
-    if (user && pendingSlot) {
-      setSelected(pendingSlot)
-      setPendingSlot(null)
+    if (!user?.email || !verified) {
+      setPasses([])
+      return
     }
-  }, [user, pendingSlot])
+    return watchMyPasses(user.email, setPasses, (e) => console.error(e))
+  }, [user, verified])
+
+  // Bejelentkezés előtt választott óra, vagy ?ora= link (várólista e-mailből): nyissuk meg a foglalást.
+  useEffect(() => {
+    const target = pendingSlot || (params.get('ora') && slots?.find((s) => s.id === params.get('ora')))
+    if (!user || !verified || !target) return
+    setSelected(target)
+    setPendingSlot(null)
+    if (params.get('ora')) setParams({}, { replace: true })
+  }, [user, verified, pendingSlot, params, slots, setParams])
 
   useEffect(() => {
     if (!toast) return
-    const t = setTimeout(() => setToast(null), 6000)
+    const t = setTimeout(() => setToast(null), 7000)
     return () => clearTimeout(t)
   }, [toast])
 
-  const mySlotIds = useMemo(() => new Set(mine.map((b) => b.slotId)), [mine])
-  const upcomingMine = mine.filter((b) => b.slotStart && b.slotStart.getTime() > Date.now() - 2 * 3600 * 1000)
+  const activeMine = mine.filter(isActive)
+  const mySlotIds = useMemo(() => new Set(activeMine.map((b) => b.slotId)), [activeMine])
+  const upcomingMine = activeMine.filter((b) => b.slotStart && b.slotStart.getTime() > Date.now() - 2 * 3600 * 1000)
+  const myPasses = passes.filter(passValid)
   const visible = (slots || []).filter((s) => filter === 'all' || s.kind === filter)
   const days = groupByDay(visible)
 
-  const choose = async (slot) => {
-    if (user) return setSelected(slot)
+  const needLogin = async (slot) => {
     setPendingSlot(slot)
     const ok = await login()
     if (!ok) setPendingSlot(null)
   }
 
-  const cancel = async (b) => {
-    if (!confirm(`Biztosan lemondod? ${b.slotTitle} – ${dateTimeOf(b.slotStart)}`)) return
+  const choose = (slot) => {
+    if (!user) return needLogin(slot)
+    if (!verified) return setToast({ ok: false, text: 'Előbb erősítsd meg az e-mail-címed (lásd fent).' })
+    setSelected(slot)
+  }
+
+  const toggleWait = async (slot) => {
+    if (!user) return needLogin(null)
     try {
-      await cancelMyBooking(b.slotId, user.uid)
-      setToast({ ok: true, text: 'A foglalásodat lemondtad.' })
+      if (waiting.has(slot.id)) {
+        await leaveWaitlist(slot.id, user.uid)
+        setToast({ ok: true, text: 'Leiratkoztál a várólistáról.' })
+      } else {
+        await joinWaitlist(slot, user)
+        setToast({ ok: true, text: 'Feliratkoztál a várólistára – e-mailt küldök, ha felszabadul egy hely.' })
+      }
     } catch (e) {
-      setToast({ ok: false, text: e instanceof BookingError ? e.message : 'A lemondás nem sikerült. Kérlek, írj nekem!' })
+      console.error(e)
+      setToast({ ok: false, text: 'Nem sikerült. Kérlek, próbáld újra!' })
     }
   }
 
@@ -93,7 +130,7 @@ export default function Booking() {
         eyebrow="Online foglalás"
         title="Foglalj"
         script="időpontot!"
-        sub="Válaszd ki az órát, foglald le a helyed pár kattintással Google-fiókkal – és már csak a cipőt kell felvenned."
+        sub="Válaszd ki az órát, és foglald le a helyed pár kattintással – Google-fiókkal vagy e-mail-címmel."
       />
 
       <section className="section bk-section">
@@ -102,58 +139,91 @@ export default function Booking() {
             <div>
               <Wallet size={22} />
               <span>
-                <strong>Fizetés:</strong> személyesen az órán vagy előre átutalással. Árak:{' '}
+                <strong>Fizetés:</strong> bérletből, vagy személyesen az órán / előre átutalással. Árak:{' '}
                 <Link to="/arak">Árak oldal</Link>.
               </span>
             </div>
             <div>
               <CalendarX size={22} />
               <span>
-                <strong>Lemondás:</strong> legkésőbb {CANCEL_HOURS} órával az óra előtt, itt az oldalon. Utána telefonon
-                vagy Viberen – részletek az <Link to="/aszf">ÁSZF-ben</Link>.
+                <strong>Lemondás:</strong> {CANCEL_HOURS} órával az óra előttig ingyenes. Később lemondva az alkalom elvész –
+                kivéve, ha Jokert használsz. Részletek az <Link to="/aszf">ÁSZF-ben</Link>.
               </span>
             </div>
           </div>
 
-          {user && upcomingMine.length > 0 && (
+          {user && !verified && <VerifyBanner user={user} refresh={refresh} onToast={setToast} />}
+
+          {user && (myPasses.length > 0 || upcomingMine.length > 0) && (
             <div className="bk-mine">
-              <h2 className="bk-h2">Foglalásaim</h2>
-              <ul>
-                {upcomingMine.map((b) => (
-                  <li key={b.id} className="bk-mine-item">
-                    <CalendarCheck size={20} />
-                    <span className="bk-mine-text">
-                      <strong>{b.slotTitle}</strong>
-                      <span>{dayOf(b.slotStart)}, {timeOf(b.slotStart)}</span>
-                    </span>
-                    {canCancel(b.slotStart) ? (
-                      <button className="bk-link-btn" onClick={() => cancel(b)}>Lemondás</button>
-                    ) : (
-                      <span className="bk-muted-sm">{CANCEL_HOURS} órán belül: telefonon mondd le</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              {myPasses.length > 0 && (
+                <>
+                  <h2 className="bk-h2">Bérleteim</h2>
+                  <ul className="bk-passes">
+                    {myPasses.map((p) => (
+                      <li key={p.id} className="bk-pass">
+                        <Ticket size={20} />
+                        <span className="bk-mine-text">
+                          <strong>{p.name}</strong>
+                          <span>
+                            Még <b>{passLeft(p)}</b> / {p.total} alkalom
+                            {p.jokers > 0 && ` · Joker: ${jokersLeft(p)}`}
+                            {' · '}
+                            {p.expiresAt ? `érvényes: ${dateOf(p.expiresAt)}-ig` : `első alkalom legkésőbb: ${dateOf(p.mustStartBy)}`}
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {upcomingMine.length > 0 && (
+                <>
+                  <h2 className="bk-h2">Foglalásaim</h2>
+                  <ul>
+                    {upcomingMine.map((b) => {
+                      const slot = slots?.find((s) => s.id === b.slotId)
+                      return (
+                        <li key={b.id} className="bk-mine-item">
+                          <CalendarCheck size={20} />
+                          <span className="bk-mine-text">
+                            <strong>{b.slotTitle}</strong>
+                            <span>
+                              {dayOf(b.slotStart)}, {timeOf(b.slotStart)}
+                              {' · '}
+                              {b.payment === 'pass' ? `bérlet: ${b.passName}` : b.payment === 'free' ? 'ingyenes' : 'fizetés a helyszínen'}
+                            </span>
+                          </span>
+                          <a
+                            className="bk-link-btn"
+                            href={googleCalendarUrl({ title: b.slotTitle, start: b.slotStart, end: slot?.end, location: slot?.location })}
+                            target="_blank"
+                            rel="noreferrer"
+                            title="Mentés a Google Naptárba"
+                          >
+                            <CalendarPlus size={16} /> Naptár
+                          </a>
+                          <button className="bk-link-btn" onClick={() => setCancelling(b)}>Lemondás</button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </>
+              )}
             </div>
           )}
 
           <div className="bk-toolbar">
             <div className="bk-filters" role="tablist">
               {FILTERS.map((f) => (
-                <button
-                  key={f.v}
-                  role="tab"
-                  aria-selected={filter === f.v}
-                  className={filter === f.v ? 'active' : ''}
-                  onClick={() => setFilter(f.v)}
-                >
+                <button key={f.v} role="tab" aria-selected={filter === f.v} className={filter === f.v ? 'active' : ''} onClick={() => setFilter(f.v)}>
                   {f.l}
                 </button>
               ))}
             </div>
             {ready && !user && (
-              <button className="bk-login" onClick={login}>
-                <LogIn size={18} /> Belépés Google-fiókkal
+              <button className="bk-login" onClick={() => login()}>
+                <LogIn size={18} /> Belépés / regisztráció
               </button>
             )}
           </div>
@@ -176,7 +246,14 @@ export default function Booking() {
                   <h3 className="bk-day-title">{dayOf(d.date)}</h3>
                   <div className="bk-slots">
                     {d.items.map((s) => (
-                      <SlotCard key={s.id} slot={s} booked={mySlotIds.has(s.id)} onBook={() => choose(s)} />
+                      <SlotCard
+                        key={s.id}
+                        slot={s}
+                        booked={mySlotIds.has(s.id)}
+                        waiting={waiting.has(s.id)}
+                        onBook={() => choose(s)}
+                        onWait={() => toggleWait(s)}
+                      />
                     ))}
                   </div>
                 </div>
@@ -191,10 +268,22 @@ export default function Booking() {
           <BookingDialog
             slot={selected}
             user={user}
+            passes={passes}
             onClose={() => setSelected(null)}
             onDone={(text) => {
               setSelected(null)
               setToast({ ok: true, text })
+            }}
+          />
+        )}
+        {cancelling && (
+          <CancelDialog
+            booking={cancelling}
+            pass={passes.find((p) => p.id === cancelling.passId)}
+            onClose={() => setCancelling(null)}
+            onDone={(t) => {
+              setCancelling(null)
+              setToast(t)
             }}
           />
         )}
@@ -219,11 +308,53 @@ export default function Booking() {
   )
 }
 
-function SlotCard({ slot, booked, onBook }) {
+function VerifyBanner({ user, refresh, onToast }) {
+  const [busy, setBusy] = useState(false)
+  const resend = async () => {
+    setBusy(true)
+    try {
+      const fb = await import('../lib/firebase')
+      await fb.resendVerification()
+      onToast({ ok: true, text: `Újraküldtük a megerősítő levelet: ${user.email}` })
+    } catch {
+      onToast({ ok: false, text: 'Most nem sikerült elküldeni. Próbáld újra pár perc múlva!' })
+    } finally {
+      setBusy(false)
+    }
+  }
+  const check = async () => {
+    setBusy(true)
+    try {
+      const u = await refresh()
+      onToast(u.emailVerified ? { ok: true, text: 'Köszönöm, megerősítve! Most már foglalhatsz.' } : { ok: false, text: 'Még nem látjuk a megerősítést – kattints a levélben lévő linkre.' })
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="bk-verify">
+      <MailWarning size={24} />
+      <div>
+        <strong>Erősítsd meg az e-mail-címed!</strong>
+        <p>
+          Küldtünk egy levelet ide: <b>{user.email}</b>. Kattints a benne lévő linkre (nézd meg a Spam mappát is), utána
+          foglalhatsz.
+        </p>
+        <div className="bk-verify-actions">
+          <button className="bk-login" onClick={check} disabled={busy}>Megerősítettem</button>
+          <button className="bk-link-btn" onClick={resend} disabled={busy}>Levél újraküldése</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function SlotCard({ slot, booked, waiting, onBook, onWait }) {
   const left = spotsLeft(slot)
+  const cancelled = slot.status === 'cancelled'
   const full = left === 0
   return (
-    <div className={`bk-slot ${booked ? 'is-mine' : ''} ${full && !booked ? 'is-full' : ''}`}>
+    <div className={`bk-slot ${booked ? 'is-mine' : ''} ${(full || cancelled) && !booked ? 'is-full' : ''}`}>
       <div className="bk-slot-time">
         <Clock size={16} />
         {timeOf(slot.start)}–{timeOf(slot.end)}
@@ -243,25 +374,36 @@ function SlotCard({ slot, booked, onBook }) {
         {slot.note && <span className="bk-slot-note">{slot.note}</span>}
       </div>
       <div className="bk-slot-action">
-        {slot.kind === 'group' && !booked && (
-          <span className={`bk-spots ${left <= 2 ? 'low' : ''}`}>{full ? 'Betelt' : `${left} szabad hely`}</span>
-        )}
-        {booked ? (
-          <span className="bk-booked">
-            <CheckCircle2 size={16} /> Lefoglalva
-          </span>
+        {cancelled ? (
+          <span className="bk-cancelled"><Ban size={15} /> Elmarad</span>
+        ) : booked ? (
+          <span className="bk-booked"><CheckCircle2 size={16} /> Lefoglalva</span>
         ) : full ? (
-          slot.kind !== 'group' && <span className="bk-spots">Foglalt</span>
+          slot.kind === 'group' ? (
+            <>
+              <span className="bk-spots">Betelt</span>
+              <button className={`bk-wait-btn ${waiting ? 'on' : ''}`} onClick={onWait}>
+                {waiting ? <><BellOff size={15} /> Leiratkozás</> : <><BellRing size={15} /> Várólista</>}
+              </button>
+            </>
+          ) : (
+            <span className="bk-spots">Foglalt</span>
+          )
         ) : (
-          <button className="bk-book-btn" onClick={onBook}>Foglalok</button>
+          <>
+            {slot.kind === 'group' && <span className={`bk-spots ${left <= 2 ? 'low' : ''}`}>{left} szabad hely</span>}
+            <button className="bk-book-btn" onClick={onBook}>Foglalok</button>
+          </>
         )}
       </div>
     </div>
   )
 }
 
-function BookingDialog({ slot, user, onClose, onDone }) {
-  const [form, setForm] = useState({ name: user.displayName || '', phone: '', note: '', terms: false })
+function BookingDialog({ slot, user, passes, onClose, onDone }) {
+  const pass = pickPass(passes, slot)
+  const scope = passScopeOf(slot)
+  const [form, setForm] = useState({ name: user.displayName || '', phone: '', note: '', terms: false, usePass: true })
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }))
@@ -284,11 +426,11 @@ function BookingDialog({ slot, user, onClose, onDone }) {
     if (form.phone.replace(/\D/g, '').length < 6) return setErr('Kérlek, adj meg egy telefonszámot, hogy elérjelek, ha változik az óra.')
     setBusy(true)
     try {
-      await bookSlot(slot.id, user, form)
-      onDone(`Sikeres foglalás: ${slot.title}, ${dayOf(slot.start)} ${timeOf(slot.start)}. Várlak!`)
+      const r = await bookSlot(slot.id, { ...form, usePass: !!pass && form.usePass })
+      const payText = r.payment === 'pass' ? ` Bérletből (maradt: ${r.passLeft} alkalom).` : r.payment === 'onsite' ? ' Fizetés a helyszínen vagy átutalással.' : ''
+      onDone(`Sikeres foglalás: ${slot.title}, ${dayOf(slot.start)} ${timeOf(slot.start)}.${payText} A visszaigazolást elküldtem e-mailben.`)
     } catch (e2) {
-      console.error(e2)
-      setErr(e2 instanceof BookingError ? e2.message : 'A foglalás nem sikerült. Lehet, hogy közben betelt – frissítsd az oldalt, és próbáld újra!')
+      setErr(e2.message)
       setBusy(false)
     }
   }
@@ -325,9 +467,30 @@ function BookingDialog({ slot, user, onClose, onDone }) {
           <textarea rows={2} maxLength={500} value={form.note} onChange={set('note')} placeholder=" " />
           <span>Megjegyzés (nem kötelező)</span>
         </label>
-        <p className="bk-muted-sm">
-          Bejelentkezve: {user.email}. Fizetés személyesen vagy átutalással.
-        </p>
+
+        <div className="bk-pay">
+          <strong>Fizetés</strong>
+          {scope === 'none' ? (
+            <p>Ez az alkalom ingyenes.</p>
+          ) : pass ? (
+            <>
+              <label className="bk-radio">
+                <input type="radio" name="pay" checked={form.usePass} onChange={() => setForm((f) => ({ ...f, usePass: true }))} />
+                <span>
+                  <b>Bérletből:</b> {pass.name} – még {passLeft(pass)} alkalom
+                  {pass.expiresAt ? `, ${dateOf(pass.expiresAt)}-ig` : ''}
+                </span>
+              </label>
+              <label className="bk-radio">
+                <input type="radio" name="pay" checked={!form.usePass} onChange={() => setForm((f) => ({ ...f, usePass: false }))} />
+                <span>Most a helyszínen / átutalással fizetek</span>
+              </label>
+            </>
+          ) : (
+            <p>Személyesen az órán vagy előre átutalással. (Ha bérletet vásárolsz, a következő foglalásoktól automatikusan abból vonom le.)</p>
+          )}
+        </div>
+
         <label className="check">
           <input type="checkbox" required checked={form.terms} onChange={set('terms')} />
           <span>
@@ -340,6 +503,74 @@ function BookingDialog({ slot, user, onClose, onDone }) {
           {busy ? 'Foglalás…' : 'Foglalás véglegesítése'}
         </NeonButton>
       </motion.form>
+    </motion.div>
+  )
+}
+
+function CancelDialog({ booking, pass, onClose, onDone }) {
+  const free = canCancelFree(booking.slotStart)
+  const canJoker = !free && booking.payment === 'pass' && pass && jokersLeft(pass) > 0
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+
+  const go = async (useJoker) => {
+    setBusy(true)
+    setErr('')
+    try {
+      const r = await cancelMyBooking(booking.slotId, useJoker)
+      onDone({
+        ok: true,
+        text: r.joker
+          ? 'Lemondva, Jokert használtál – az alkalom nem veszett el.'
+          : r.late
+            ? 'Lemondva. Mivel 24 órán belül volt, az alkalom elveszett.'
+            : r.refunded
+              ? 'Lemondva, a bérletalkalmat visszakaptad.'
+              : 'A foglalásodat lemondtad.',
+      })
+    } catch (e) {
+      setErr(e.message)
+      setBusy(false)
+    }
+  }
+
+  return (
+    <motion.div className="bk-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+      <motion.div
+        className="bk-dialog"
+        role="dialog"
+        aria-modal="true"
+        initial={{ y: 40, scale: 0.96 }}
+        animate={{ y: 0, scale: 1 }}
+        exit={{ y: 40, opacity: 0 }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" className="bk-close" aria-label="Bezárás" onClick={onClose}><X /></button>
+        <h3>Lemondás</h3>
+        <div className="bk-dialog-slot">
+          <strong>{booking.slotTitle}</strong>
+          <span>{dayOf(booking.slotStart)}, {timeOf(booking.slotStart)}</span>
+        </div>
+        {free ? (
+          <p>{booking.payment === 'pass' ? 'Időben mondod le, a bérletalkalmat visszakapod.' : 'Időben mondod le, ez ingyenes.'}</p>
+        ) : (
+          <p className="bk-warn">
+            Az óra {CANCEL_HOURS} órán belül kezdődik: az ÁSZF szerint a későn lemondott alkalom <b>elvész</b>.
+            {canJoker && ` Használhatsz Jokert, így az alkalom megmarad (még ${jokersLeft(pass)} Jokered van).`}
+            {' '}Hirtelen betegség esetén orvosi igazolással keress meg, és visszaadom.
+          </p>
+        )}
+        {err && <p className="bk-error">{err}</p>}
+        <div className="bk-dialog-actions">
+          {canJoker && (
+            <NeonButton onClick={() => go(true)} disabled={busy}>Lemondás Jokerrel</NeonButton>
+          )}
+          <NeonButton variant={canJoker ? 'ghost' : 'solid'} onClick={() => go(false)} disabled={busy}>
+            {free ? 'Lemondom' : 'Lemondom, az alkalom elvész'}
+          </NeonButton>
+          <button className="bk-link-btn" onClick={onClose} disabled={busy}>Mégsem</button>
+        </div>
+      </motion.div>
     </motion.div>
   )
 }

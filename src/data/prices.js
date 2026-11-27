@@ -157,7 +157,7 @@ export const priceCategories = [
 ]
 
 export const generalTerms = [
-  'Lemondás legkésőbb 24 órával az edzés előtt telefonon, SMS-ben vagy Viberen; ennél később lemondva az alkalom elvész.',
+  'Lemondás legkésőbb 24 órával az edzés előtt online a Foglalás oldalon, telefonon, SMS-ben vagy Viberen; ennél később lemondva az alkalom elvész.',
   'Hirtelen betegség esetén orvosi igazolással a 24 órán belüli lemondás sem számít késői lemondásnak.',
   'Ha az edző mondja le az edzést, az alkalom nem vész el, és a bérlet érvényessége meghosszabbodik.',
   'A bérletek névre szólnak, nem átruházhatók. Az első edzés előtt egészségügyi kérdőívet kell kitölteni.',

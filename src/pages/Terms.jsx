@@ -49,7 +49,8 @@ export default function Terms() {
 
       <h2>4. Lemondás és Joker</h2>
       <ul>
-        <li>Az edzést legkésőbb 24 órával előtte lehet lemondani telefonon, SMS-ben vagy Viberen. Ennél később lemondva az alkalom elvész.</li>
+        <li>Az edzést legkésőbb 24 órával előtte lehet lemondani online a <Link to="/foglalas">Foglalás oldalon</Link>, telefonon, SMS-ben vagy Viberen. Ennél később lemondva az alkalom elvész.</li>
+        <li>Online foglaláskor érvényes bérlet esetén az alkalmat a rendszer a foglaláskor vonja le, időben történő lemondáskor visszaadja. A Joker a késői online lemondásnál választható.</li>
         <li>Hirtelen betegség esetén orvosi igazolással a 24 órán belüli lemondás sem számít késői lemondásnak.</li>
         <li>Az egyéni bérletekben 1, a 3 hónapos csomagokban 2 Joker alkalom van: ilyenkor a későn lemondott edzés sem vész el. A csoportos bérletekre a Joker nem vonatkozik.</li>
         <li>Ha az edző mondja le az edzést (betegség, szabadság), az alkalom nem vész el, és a bérlet érvényessége ennyivel meghosszabbodik.</li>
