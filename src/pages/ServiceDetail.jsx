@@ -153,7 +153,10 @@ export default function ServiceDetail() {
               className="detail-photo"
               src={img(s.detailImage?.src || s.image)}
               alt={s.detailImage?.alt || ''}
-              style={s.detailImage?.pos ? { objectPosition: s.detailImage.pos } : undefined}
+              style={{
+                ...(s.detailImage?.pos ? { objectPosition: s.detailImage.pos } : {}),
+                ...(s.detailImage?.square ? { aspectRatio: '1 / 1', objectFit: 'contain' } : {}),
+              }}
               whileHover={{ scale: 1.03, rotate: 1 }}
             />
           </Reveal>
