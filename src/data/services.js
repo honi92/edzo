@@ -29,7 +29,8 @@ export const LAUNCH = {
   consultations: '2027. január 4.',
   consultationsFrom: '2027. január 4-től',
   trainings: '2027. március 1.',
-  text: 'Az edzések és programok 2027. március 1-jén indulnak – a konzultációkra már 2027. január 4-től jelentkezhetsz!',
+  tapingFrom: '2026. december 1-től',
+  text: 'Az edzések és programok 2027. március 1-jén indulnak – a konzultációkra már 2027. január 4-től jelentkezhetsz! Kineziológiai tapaszolás már 2026. december 1-től.',
 }
 
 // A 10%-os feliratkozási kupon feltételei.
@@ -266,6 +267,10 @@ export const services = [
     },
     price: '3 000 Ft-tól',
     priceSub: 'területtől függően · több terület egyszerre kedvezménnyel',
+    availableFrom: '2026. december 1-től elérhető',
+    booking: true,
+    bookingText:
+      'Válassz szabad időpontot a tapaszolásra, és foglald le pár kattintással Google-fiókkal vagy e-mail-címmel. Fizetés a helyszínen vagy átutalással.',
     duration: 'felmérés + felhelyezés · személyesen',
     descTitle: 'Mi az a kineziológiai tapasz?',
     description: [
@@ -348,7 +353,7 @@ export const services = [
       },
     ],
     priceNote:
-      'A kedvezmény egy alkalommal felhelyezett tapaszokra érvényes. Az árak 2027. március 1-től visszavonásig érvényesek. Alanyi adómentes vállalkozóként ÁFÁ-t nem számítok fel, a feltüntetett árak végösszegek.',
+      'A kedvezmény egy alkalommal felhelyezett tapaszokra érvényes. Az árak 2026. december 1-től visszavonásig érvényesek. Alanyi adómentes vállalkozóként ÁFÁ-t nem számítok fel, a feltüntetett árak végösszegek.',
     includes: [
       'Rövid felmérés: panasz, mozgás, terhelés',
       'Személyre szabott felhelyezési technika',

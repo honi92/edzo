@@ -27,7 +27,8 @@ export default function Terms() {
         <li>Az aktuális szolgáltatásokat és árakat az <Link to="/arak">Árak</Link> oldal tartalmazza.</li>
         <li>
           Az árak 2027. március 1-től visszavonásig érvényesek. Az edzések és programok {LAUNCH.trainings} indulnak, a
-          konzultációk {LAUNCH.consultationsFrom} vehetők igénybe.
+          konzultációk {LAUNCH.consultationsFrom} vehetők igénybe. A kineziológiai tapaszolás {LAUNCH.tapingFrom} érhető
+          el, árai ettől a naptól visszavonásig érvényesek.
         </li>
         <li>Alanyi adómentes vállalkozóként ÁFÁ-t nem számítok fel, a feltüntetett árak végösszegek.</li>
         <li>

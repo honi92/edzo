@@ -107,6 +107,9 @@ function Hero() {
           </motion.span>
           <span className="launch-text">
             <span>
+              Kineziológiai tapaszolás: <strong>{LAUNCH.tapingFrom}</strong>
+            </span>
+            <span>
               Konzultációk: <strong>{LAUNCH.consultationsFrom}</strong>
             </span>
             <span>

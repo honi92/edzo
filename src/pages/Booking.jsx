@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import {
   CalendarCheck, CalendarPlus, Clock, MapPin, Users, User, LogIn, X, CheckCircle2, Wallet, CalendarX, Ticket,
-  BellRing, BellOff, MailWarning, Ban, PlayCircle, Check,
+  BellRing, BellOff, MailWarning, Ban, PlayCircle, Check, Bandage,
 } from 'lucide-react'
 import Page from '../components/Page'
 import PageHero from '../components/PageHero'
@@ -21,6 +21,7 @@ const FILTERS = [
   { v: 'all', l: 'Összes' },
   { v: 'group', l: 'Csoportos órák' },
   { v: 'personal', l: 'Személyi edzés' },
+  { v: 'tape', l: 'Tapaszolás' },
 ]
 
 export default function Booking() {
@@ -492,7 +493,8 @@ function SlotCard({ slot, booked, waiting, onBook, onWait }) {
         <strong>{slot.title}</strong>
         <span className="bk-slot-meta">
           <span className={`bk-kind ${slot.kind}`}>
-            {slot.kind === 'group' ? <Users size={13} /> : <User size={13} />} {KINDS[slot.kind] || slot.kind}
+            {slot.kind === 'group' ? <Users size={13} /> : slot.kind === 'tape' ? <Bandage size={13} /> : <User size={13} />}{' '}
+            {KINDS[slot.kind] || slot.kind}
           </span>
           {slot.location && (
             <span>
@@ -601,6 +603,11 @@ function BookingDialog({ slot, user, passes, onClose, onDone }) {
           <strong>Fizetés</strong>
           {scope === 'none' ? (
             <p>Ez az alkalom ingyenes.</p>
+          ) : scope === 'onsite' ? (
+            <p>
+              Helyszínen vagy átutalással. Az ár a felhelyezett területektől függ (3 000 Ft-tól, több terület egyszerre
+              kedvezménnyel) – <Link to="/arak#tapaszolas" target="_blank">árak</Link>.
+            </p>
           ) : pass ? (
             <>
               <label className="bk-radio">

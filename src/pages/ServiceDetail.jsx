@@ -87,6 +87,11 @@ export default function ServiceDetail() {
             <Reveal className="detail-meta">
               <Clock size={18} /> {s.duration}
             </Reveal>
+            {s.availableFrom && (
+              <Reveal delay={0.05} className="detail-available">
+                <CalendarClock size={18} /> {s.availableFrom}
+              </Reveal>
+            )}
             {s.descTitle && (
               <Reveal delay={0.05}>
                 <h2 className="detail-title">{s.descTitle}</h2>
@@ -123,6 +128,7 @@ export default function ServiceDetail() {
               <h3>{s.title}</h3>
               <div className="price">{s.price}</div>
               <p className="muted">{s.priceSub}</p>
+              {s.availableFrom && <p className="price-available">{s.availableFrom}</p>}
               <NeonButton to={`/kapcsolat?csomag=${s.slug}`} size="lg">
                 {s.slug === 'konzultacio' ? 'Időpontot kérek' : 'Jelentkezem'}
               </NeonButton>
@@ -274,8 +280,8 @@ export default function ServiceDetail() {
                 <span className="soon-badge">Új</span>
                 <h3>Online időpontfoglalás</h3>
                 <p>
-                  Válassz időpontot a csoportos órákra (köredzés, GymStick), nézd meg, van-e még szabad hely, és
-                  foglald le a helyed Google-fiókkal pár kattintással.
+                  {s.bookingText ||
+                    'Válassz időpontot a csoportos órákra (köredzés, GymStick), nézd meg, van-e még szabad hely, és foglald le a helyed Google-fiókkal pár kattintással.'}
                 </p>
               </div>
               <NeonButton to="/foglalas">Foglalok</NeonButton>
