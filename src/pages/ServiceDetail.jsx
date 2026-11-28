@@ -123,6 +123,15 @@ export default function ServiceDetail() {
                 </motion.li>
               ))}
             </ul>
+            {s.gallery && (
+              <div className="detail-gallery">
+                {s.gallery.map((g, i) => (
+                  <Reveal key={g.src} delay={0.1 + i * 0.1}>
+                    <motion.img src={img(g.src)} alt={g.alt} loading="lazy" whileHover={{ scale: 1.03 }} />
+                  </Reveal>
+                ))}
+              </div>
+            )}
             {s.slug === 'csoportos-edzesek' && <div className="detail-notice"><GymStickNotice /></div>}
           </div>
           <Reveal from="right" className="detail-side">
