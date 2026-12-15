@@ -425,7 +425,6 @@ export const threeMonthPackages = [
       'Folyamatos online támogatás és motiváció',
       'Személyre szabott profi étrend 3 hónapra (havonta frissítve)',
       'Kalóriaszükséglet, makrók, napi menük, bevásárlólista',
-      'Táplálékkiegészítő kisokos füzet',
       'Étkezési napló átnézése és visszajelzés',
       'Ajándék: saját HN logós kulacs',
     ],
