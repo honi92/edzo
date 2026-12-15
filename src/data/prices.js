@@ -29,8 +29,8 @@ export const priceCategories = [
         cols: pkgCols,
         rows: [
           ['Alap', '12 személyi edzés', '110 000 Ft', '99 000 Ft', '≈ 8 250 Ft'],
-          ['Prémium', '12 edzés + személyre szabott étrend 1 hónapra', '170 000 Ft', '153 000 Ft', '≈ 12 750 Ft'],
-          ['VIP', 'Prémium + vitaminok, edzés előtti ital és fehérjeturmix', '224 000 Ft', '202 000 Ft', '≈ 16 800 Ft'],
+          ['Prémium', '12 edzés + személyre szabott étrend 1 hónapra', '130 000 Ft', '117 000 Ft', '≈ 9 750 Ft'],
+          ['VIP', 'Prémium + vitaminok, edzés előtti ital és fehérjeturmix', '150 000 Ft', '135 000 Ft', '≈ 11 250 Ft'],
         ],
       },
     ],

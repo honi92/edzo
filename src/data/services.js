@@ -447,7 +447,7 @@ export const threeMonthPackages = [
   },
 ]
 
-export const oneMonthPrices = 'Alap 99 000 Ft · Prémium 153 000 Ft · VIP 202 000 Ft'
+export const oneMonthPrices = 'Alap 99 000 Ft · Prémium 117 000 Ft · VIP 135 000 Ft'
 export const couplePrices = 'Páros 3 hónapos csomagok (a párnak együtt): Alap 420 000 Ft · Prémium 654 000 Ft · VIP 918 000 Ft'
 
 export const corporatePlans = [
