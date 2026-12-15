@@ -398,7 +398,7 @@ export default function ServiceDetail() {
             {others.map((o, i) => (
               <Reveal key={o.slug} delay={i * 0.1}>
                 <Link to={`/szolgaltatasok/${o.slug}`} className="mini-card">
-                  <img src={img(o.image)} alt="" loading="lazy" />
+                  <img src={img(o.cardImage || o.image)} alt="" loading="lazy" style={o.cardPos ? { objectPosition: o.cardPos } : undefined} />
                   <span><Icon name={o.icon} size={20} /> {o.title}</span>
                 </Link>
               </Reveal>
