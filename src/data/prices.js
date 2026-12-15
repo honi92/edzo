@@ -75,8 +75,8 @@ export const priceCategories = [
         cols: ['Csomag', 'Teljes ár (2 fő)', 'Bérletár', 'Fejenként'],
         rows: [
           ['Páros Alap', '165 000 Ft', '148 000 Ft', '74 000 Ft'],
-          ['Páros Prémium', '285 000 Ft', '256 000 Ft', '128 000 Ft'],
-          ['Páros VIP', '393 000 Ft', '354 000 Ft', '177 000 Ft'],
+          ['Páros Prémium', '218 000 Ft', '196 000 Ft', '98 000 Ft'],
+          ['Páros VIP', '263 000 Ft', '236 000 Ft', '118 000 Ft'],
         ],
       },
       {
@@ -85,8 +85,8 @@ export const priceCategories = [
         cols: ['Csomag', 'Teljes ár (2 fő)', 'Bérletár', 'Fejenként', 'Havonta'],
         rows: [
           ['Páros Alap', '495 000 Ft', '420 000 Ft', '210 000 Ft', '140 000 Ft'],
-          ['Páros Prémium', '769 000 Ft', '654 000 Ft', '327 000 Ft', '218 000 Ft'],
-          ['Páros VIP', '1 081 000 Ft', '918 000 Ft', '459 000 Ft', '306 000 Ft'],
+          ['Páros Prémium', '642 000 Ft', '546 000 Ft', '273 000 Ft', '182 000 Ft'],
+          ['Páros VIP', '781 000 Ft', '666 000 Ft', '333 000 Ft', '222 000 Ft'],
         ],
       },
     ],
