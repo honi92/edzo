@@ -146,7 +146,7 @@ export const services = [
     title: '3 hónapos csomagok',
     tagline: 'A legjobb változás 3 hónap alatt',
     short:
-      'Alap, Komplex, Prémium és VIP: 36 személyi edzés 3 hónap alatt, 15% bérletkedvezménnyel – a táplálkozástól a vitaminokig annyi támogatással, amennyire szükséged van.',
+      'Alap, Prémium és VIP: 36 személyi edzés 3 hónap alatt, 15% bérletkedvezménnyel – a táplálkozástól a vitaminokig annyi támogatással, amennyire szükséged van.',
     image: 'p9705.jpg',
     // Szolgáltatás-kártyán: arc és vállak középen.
     cardImage: 'p9705-kartya.jpg',
@@ -403,33 +403,20 @@ export const threeMonthPackages = [
     features: ['36 személyi edzés (heti 3 × 60 perc)', 'Felmérés és célkitűzés', 'Technikai korrekció minden edzésen'],
   },
   {
-    key: 'komplex',
-    name: 'Komplex',
-    tagline: 'személyi edzés + táplálkozás',
-    full: '377 000 Ft',
-    price: '321 000 Ft',
-    monthly: '107 000 Ft/hó',
-    perSession: '≈ 8 900 Ft / edzés',
-    features: [
-      'Minden, ami az Alap csomagban',
-      'Egyéni konzultáció és kiinduló felmérés',
-      'Személyre szabott edzésterv, havonta frissítve',
-      'Táplálkozási javaslatok és étrendi iránymutatás',
-      'Havi állapotfelmérés (mérés, fotó, teljesítmény)',
-      'Folyamatos online támogatás és motiváció',
-    ],
-  },
-  {
     key: 'premium',
     name: 'Prémium',
-    tagline: 'Komplex + profi étrend',
+    tagline: 'személyi edzés + profi étrend',
     popular: true,
     full: '467 000 Ft',
     price: '396 000 Ft',
     monthly: '132 000 Ft/hó',
     perSession: '≈ 11 000 Ft / edzés',
     features: [
-      'Minden, ami a Komplex csomagban',
+      'Minden, ami az Alap csomagban',
+      'Egyéni konzultáció és kiinduló felmérés',
+      'Személyre szabott edzésterv, havonta frissítve',
+      'Havi állapotfelmérés (mérés, fotó, teljesítmény)',
+      'Folyamatos online támogatás és motiváció',
       'Személyre szabott profi étrend 3 hónapra (havonta frissítve)',
       'Kalóriaszükséglet, makrók, napi menük, bevásárlólista',
       'Táplálékkiegészítő kisokos füzet',
@@ -455,8 +442,8 @@ export const threeMonthPackages = [
   },
 ]
 
-export const oneMonthPrices = 'Alap 99 000 Ft · Komplex 117 000 Ft · Prémium 153 000 Ft · VIP 202 000 Ft'
-export const couplePrices = 'Páros 3 hónapos csomagok (a párnak együtt): Alap 420 000 Ft · Komplex 498 000 Ft · Prémium 654 000 Ft · VIP 918 000 Ft'
+export const oneMonthPrices = 'Alap 99 000 Ft · Prémium 153 000 Ft · VIP 202 000 Ft'
+export const couplePrices = 'Páros 3 hónapos csomagok (a párnak együtt): Alap 420 000 Ft · Prémium 654 000 Ft · VIP 918 000 Ft'
 
 export const corporatePlans = [
   {

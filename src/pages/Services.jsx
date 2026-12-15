@@ -18,7 +18,7 @@ export default function Services() {
         image={img('p9698.jpg')}
         pos="center 4%"
       />
-      <Marquee items={['Ingyenes konzultáció', 'Személyi edzés', 'Alap · Komplex · Prémium · VIP', 'Csoportos edzés', 'Céges edzés', 'Kineziológiai tapaszolás']} reverse />
+      <Marquee items={['Ingyenes konzultáció', 'Személyi edzés', 'Alap · Prémium · VIP', 'Csoportos edzés', 'Céges edzés', 'Kineziológiai tapaszolás']} reverse />
       <section className="section">
         <div className="container cards-grid cards-3">
           {services.map((s, i) => (
@@ -28,7 +28,7 @@ export default function Services() {
       </section>
       <section className="section section-alt">
         <div className="container">
-          <SectionTitle eyebrow="3 hónapos csomagok" title="Alap · Komplex · Prémium · VIP" center />
+          <SectionTitle eyebrow="3 hónapos csomagok" title="Alap · Prémium · VIP" center />
           <PackagesGrid compact />
         </div>
       </section>

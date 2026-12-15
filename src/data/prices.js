@@ -29,8 +29,7 @@ export const priceCategories = [
         cols: pkgCols,
         rows: [
           ['Alap', '12 személyi edzés', '110 000 Ft', '99 000 Ft', '≈ 8 250 Ft'],
-          ['Komplex', '12 edzés + vitamin-kisokos + táplálkozási iránymutatás', '130 000 Ft', '117 000 Ft', '≈ 9 750 Ft'],
-          ['Prémium', 'Komplex + személyre szabott étrend 1 hónapra', '170 000 Ft', '153 000 Ft', '≈ 12 750 Ft'],
+          ['Prémium', '12 edzés + vitamin-kisokos + személyre szabott étrend 1 hónapra', '170 000 Ft', '153 000 Ft', '≈ 12 750 Ft'],
           ['VIP', 'Prémium + vitaminok, edzés előtti ital és fehérjeturmix', '224 000 Ft', '202 000 Ft', '≈ 16 800 Ft'],
         ],
       },
@@ -52,8 +51,7 @@ export const priceCategories = [
         cols: [...pkgCols, 'Havonta'],
         rows: [
           ['Alap', '36 személyi edzés', '330 000 Ft', '279 000 Ft', '≈ 7 750 Ft', '93 000 Ft'],
-          ['Komplex', '36 edzés + táplálkozási iránymutatás + havi felmérés', '377 000 Ft', '321 000 Ft', '≈ 8 900 Ft', '107 000 Ft'],
-          ['Prémium', 'Komplex + profi étrend 3 hónapra + kiegészítő kisokos + HN kulacs', '467 000 Ft', '396 000 Ft', '≈ 11 000 Ft', '132 000 Ft'],
+          ['Prémium', '36 edzés + profi étrend 3 hónapra + havi felmérés + kiegészítő kisokos + HN kulacs', '467 000 Ft', '396 000 Ft', '≈ 11 000 Ft', '132 000 Ft'],
           ['VIP', 'Prémium + vitamincsomag, energizáló, fehérjeturmix + ajándék edzéscucc', '623 000 Ft', '531 000 Ft', '≈ 14 800 Ft', '177 000 Ft'],
         ],
       },
@@ -77,7 +75,6 @@ export const priceCategories = [
         cols: ['Csomag', 'Teljes ár (2 fő)', 'Bérletár', 'Fejenként'],
         rows: [
           ['Páros Alap', '165 000 Ft', '148 000 Ft', '74 000 Ft'],
-          ['Páros Komplex', '205 000 Ft', '184 000 Ft', '92 000 Ft'],
           ['Páros Prémium', '285 000 Ft', '256 000 Ft', '128 000 Ft'],
           ['Páros VIP', '393 000 Ft', '354 000 Ft', '177 000 Ft'],
         ],
@@ -88,7 +85,6 @@ export const priceCategories = [
         cols: ['Csomag', 'Teljes ár (2 fő)', 'Bérletár', 'Fejenként', 'Havonta'],
         rows: [
           ['Páros Alap', '495 000 Ft', '420 000 Ft', '210 000 Ft', '140 000 Ft'],
-          ['Páros Komplex', '589 000 Ft', '498 000 Ft', '249 000 Ft', '166 000 Ft'],
           ['Páros Prémium', '769 000 Ft', '654 000 Ft', '327 000 Ft', '218 000 Ft'],
           ['Páros VIP', '1 081 000 Ft', '918 000 Ft', '459 000 Ft', '306 000 Ft'],
         ],

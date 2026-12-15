@@ -11,7 +11,7 @@ export const routes = [
     path: '/',
     title: 'HN Personal Training – Személyre szabott edzés & támogatás | Horváth Nikoletta',
     description:
-      'Személyi edző Budapesten: ingyenes konzultáció, személyi edzés, 3 hónapos Alap, Komplex, Prémium és VIP csomagok, csoportos órák és céges személyi edzés.',
+      'Személyi edző Budapesten: ingyenes konzultáció, személyi edzés, 3 hónapos Alap, Prémium és VIP csomagok, csoportos órák és céges személyi edzés.',
   },
   {
     path: '/foglalas',
@@ -29,7 +29,7 @@ export const routes = [
     path: '/szolgaltatasok',
     title: 'Szolgáltatások – Konzultáció, személyi edzés, 3 hónapos programok | HN',
     description:
-      'Ingyenes konzultáció, személyi edzés, 3 hónapos Alap, Komplex, Prémium és VIP csomagok, csoportos köredzés és GymStick, céges edzés, kineziológiai tapaszolás – árakkal.',
+      'Ingyenes konzultáció, személyi edzés, 3 hónapos Alap, Prémium és VIP csomagok, csoportos köredzés és GymStick, céges edzés, kineziológiai tapaszolás – árakkal.',
   },
   ...services.map((s) => ({
     path: `/szolgaltatasok/${s.slug}`,
@@ -56,7 +56,7 @@ export const routes = [
   {
     path: '/arak',
     title: 'Árak – személyi edzés, csomagok, csoportos és céges edzés | HN Personal Training',
-    description: 'Teljes árlista: ingyenes konzultáció, 10 000 Ft-os személyi edzés, bérletek, 1 és 3 hónapos Alap, Komplex, Prémium, VIP csomagok, páros, csoportos és céges árak, kineziológiai tapaszolás 3 000 Ft-tól.',
+    description: 'Teljes árlista: ingyenes konzultáció, 10 000 Ft-os személyi edzés, bérletek, 1 és 3 hónapos Alap, Prémium, VIP csomagok, páros, csoportos és céges árak, kineziológiai tapaszolás 3 000 Ft-tól.',
   },
   {
     path: '/ajandekutalvany',

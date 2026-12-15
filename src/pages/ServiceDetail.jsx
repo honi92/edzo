@@ -176,7 +176,7 @@ export default function ServiceDetail() {
         <section className="section section-alt">
           <div className="container">
             <SectionTitle
-              eyebrow="Alap · Komplex · Prémium · VIP"
+              eyebrow="Alap · Prémium · VIP"
               title="Válaszd ki a csomagod"
               sub="3 hónap = 36 személyi edzés, 15% bérletkedvezménnyel. Mindegyik 3 havi részletben is fizethető."
               center

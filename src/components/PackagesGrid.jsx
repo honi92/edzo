@@ -5,7 +5,7 @@ import TiltCard from './TiltCard'
 import NeonButton from './NeonButton'
 import { threeMonthPackages } from '../data/services'
 
-// Az Alap / Komplex / Prémium / VIP 3 hónapos csomagok kártyái.
+// Az Alap / Prémium / VIP 3 hónapos csomagok kártyái.
 export default function PackagesGrid({ compact = false }) {
   return (
     <div className={`pkg-grid ${compact ? 'compact' : ''}`}>

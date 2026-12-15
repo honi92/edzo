@@ -573,7 +573,7 @@ button.social-btn { cursor: pointer; padding: 0; }
 .tier-pill-vip strong { color: var(--pink); text-shadow: var(--glow); }
 
 /* ---------- Package cards ---------- */
-.pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; perspective: 1200px; align-items: stretch; }
+.pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; perspective: 1200px; align-items: stretch; }
 .pkg-grid > div { height: 100%; }
 .pkg-card { display: flex; flex-direction: column; padding: 34px 26px 28px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); transition: border-color 0.4s, box-shadow 0.4s; }
 .pkg-card:hover { border-color: var(--pink); box-shadow: var(--glow); }

@@ -18,7 +18,7 @@ const options = [
   { t: '5 alkalmas bérlet', d: '5 × 60 perc személyi edzés, 4 hétig érvényes.', p: '44 500 Ft' },
   { t: '10 alkalmas bérlet', d: '10 × 60 perc személyi edzés, 6 hétig érvényes.', p: '85 000 Ft' },
   { t: 'Csoportos bérlet', d: 'Köredzés és GymStick, 4 / 8 / 12 alkalom.', p: '14 000 Ft-tól' },
-  { t: '1 hónapos csomag', d: 'Alap, Komplex, Prémium vagy VIP – 12 edzés.', p: '99 000 Ft-tól' },
+  { t: '1 hónapos csomag', d: 'Alap, Prémium vagy VIP – 12 edzés.', p: '99 000 Ft-tól' },
   { t: '3 hónapos csomag', d: 'A nagy változás ajándéka – 36 edzés.', p: '279 000 Ft-tól' },
 ]
 
