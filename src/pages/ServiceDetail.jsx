@@ -164,6 +164,7 @@ export default function ServiceDetail() {
               alt={s.detailImage?.alt || ''}
               style={{
                 ...(s.detailImage?.pos ? { objectPosition: s.detailImage.pos } : {}),
+                ...(s.detailImage?.ratio ? { aspectRatio: s.detailImage.ratio } : {}),
                 ...(s.detailImage?.square ? { aspectRatio: '1 / 1', objectFit: 'contain' } : {}),
               }}
               whileHover={{ scale: 1.03, rotate: 1 }}

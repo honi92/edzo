@@ -91,6 +91,8 @@ export const services = [
     short:
       'Egyéni vagy páros személyi edzés 60 percben, folyamatos szakmai figyelemmel, technikai korrekcióval és motivációval.',
     image: 'p9591.jpg',
+    // Részletoldalon a teljes fotó látszik (cipőorr és haj se vágódjon le).
+    detailImage: { src: 'p9591.jpg', ratio: '1600 / 1089' },
     heroPos: 'center 40%',
     heroMobile: 'p9698.jpg',
     heroPosMobile: 'center top',
