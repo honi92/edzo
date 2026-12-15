@@ -151,6 +151,8 @@ export const services = [
     // Szolgáltatás-kártyán: arc és vállak középen.
     cardImage: 'p9705-kartya.jpg',
     cardPos: 'center 30%',
+    // 'Ez is érdekelhet' kártyán: a kép a fej tetejénél kezdődik, arc középen.
+    miniImage: 'p9705-mini.jpg',
     heroImage: 'p9581-kivagott.webp',
     heroPos: 'center bottom',
     heroFit: 'contain',
