@@ -51,7 +51,7 @@ export const priceCategories = [
         cols: [...pkgCols, 'Havonta'],
         rows: [
           ['Alap', '36 személyi edzés', '330 000 Ft', '279 000 Ft', '≈ 7 750 Ft', '93 000 Ft'],
-          ['Prémium', '36 edzés + profi étrend 3 hónapra + havi felmérés + kiegészítő kisokos + HN kulacs', '467 000 Ft', '396 000 Ft', '≈ 11 000 Ft', '132 000 Ft'],
+          ['Prémium', '36 edzés + profi étrend 3 hónapra + havi felmérés + HN kulacs', '467 000 Ft', '396 000 Ft', '≈ 11 000 Ft', '132 000 Ft'],
           ['VIP', 'Prémium + vitamincsomag, energizáló, fehérjeturmix + ajándék edzéscucc', '623 000 Ft', '531 000 Ft', '≈ 14 800 Ft', '177 000 Ft'],
         ],
       },
