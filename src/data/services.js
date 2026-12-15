@@ -155,6 +155,8 @@ export const services = [
     cardPos: 'center 30%',
     // 'Ez is érdekelhet' kártyán: a kép a fej tetejénél kezdődik, arc középen.
     miniImage: 'p9705-mini.jpg',
+    // Részletoldalon: középre vágott, 4:3-as kép (fej tetejétől a súlyzóig).
+    detailImage: { src: 'p9705-reszlet.jpg' },
     heroImage: 'p9581-kivagott.webp',
     heroPos: 'center bottom',
     heroFit: 'contain',
