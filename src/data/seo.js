@@ -80,6 +80,7 @@ export const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HealthAndBeautyBusiness',
   name: SITE_NAME,
+  alternateName: ['HoniEdző', 'Honi Edző', 'honiedzo.hu'],
   url: `${SITE_URL}/`,
   image: OG_IMAGE,
   logo: `${SITE_URL}/img/logo.png`,
@@ -89,7 +90,8 @@ export const jsonLd = {
   telephone: '+36 70 625 0303',
   priceRange: '3 000 Ft – 666 000 Ft',
   sameAs: ['https://www.instagram.com/honiedzo/', 'https://www.facebook.com/share/1EDjnNRDXd/'],
-  areaServed: 'Budapest',
+  areaServed: { '@type': 'City', name: 'Budapest' },
+  knowsLanguage: 'hu',
   address: { '@type': 'PostalAddress', addressLocality: 'Budapest', addressCountry: 'HU' },
   makesOffer: services.map((s) => ({
     '@type': 'Offer',

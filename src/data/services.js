@@ -541,6 +541,10 @@ export const faqs = [
     a: 'Abszolút! A programok a te szintedhez igazodnak, kezdőknél a helyes technika és a biztonságos alapok a legfontosabbak.',
   },
   {
+    q: 'Hol tartod az edzéseket?',
+    a: 'Budapesten. A személyi edzések budapesti edzőteremben zajlanak, a céges edzéseket az irodátokban tartom Budapesten belül. A 30 perces ingyenes konzultáció személyesen és online is elérhető.',
+  },
+  {
     q: 'Online is lehet konzultálni?',
     a: 'Igen, a 30 perces ingyenes konzultáció személyesen és online is elérhető, és nem jár elköteleződéssel.',
   },
