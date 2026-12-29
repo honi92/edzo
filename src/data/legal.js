@@ -2,9 +2,9 @@
 export const COMPANY = {
   name: 'Horváth Nikoletta Zsuzsanna egyéni vállalkozó',
   brand: 'HN Personal Training',
-  seat: '', // székhely, pl. '1234 Budapest, Minta utca 1.'
-  taxNumber: '', // adószám, pl. '12345678-1-42'
-  registryNumber: '', // egyéni vállalkozói nyilvántartási szám
+  seat: '1034 Budapest, Pacsirtamező u. 32.', // székhely
+  taxNumber: '67402595-1-41', // adószám
+  registryNumber: '50179640', // egyéni vállalkozói nyilvántartási szám
   registry: 'Belügyminisztérium – Egyéni vállalkozók nyilvántartása',
   vat: 'Alanyi adómentes, ÁFÁ-t nem számít fel.',
 }

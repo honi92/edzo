@@ -10,7 +10,7 @@ export const CONTACT = {
   brand: 'HN Personal Training',
   email: 'info@honiedzo.hu',
   // Telefonszám nemzetközi formában, pl. '+36 30 123 4567'. Amíg üres, a telefon sor nem jelenik meg.
-  phone: '',
+  phone: '+36 70 625 0303',
   city: 'Budapest',
   // TODO: valódi oldalak linkjei
   facebook: 'https://www.facebook.com/',
