@@ -459,7 +459,7 @@ function VerifyBanner({ user, refresh, onToast }) {
     setBusy(true)
     try {
       const u = await refresh()
-      onToast(u.emailVerified ? { ok: true, text: 'Köszönöm, megerősítve! Most már foglalhatsz.' } : { ok: false, text: 'Még nem látjuk a megerősítést – kattints a levélben lévő linkre.' })
+      onToast(u.emailVerified ? { ok: true, text: 'Köszönöm, megerősítve! Most már foglalhatsz.' } : { ok: false, text: 'Még nem látom a megerősítést – kattints a levélben lévő linkre.' })
     } finally {
       setBusy(false)
     }
@@ -470,7 +470,7 @@ function VerifyBanner({ user, refresh, onToast }) {
       <div>
         <strong>Erősítsd meg az e-mail-címed!</strong>
         <p>
-          Küldtünk egy levelet ide: <b>{user.email}</b>. Kattints a benne lévő linkre (nézd meg a Spam mappát is), utána
+          Küldtem egy levelet ide: <b>{user.email}</b>. Kattints a benne lévő linkre (nézd meg a Spam mappát is), utána
           foglalhatsz.
         </p>
         <div className="bk-verify-actions">

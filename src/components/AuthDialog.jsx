@@ -69,7 +69,7 @@ export default function AuthDialog({ onClose }) {
     }
     return run(async (fb) => {
       await fb.resetPassword(f.email)
-      setInfo('Ha van fiók ezzel a címmel, elküldtük a jelszó-visszaállító levelet. Nézd meg a postafiókod (a Spam mappát is)!')
+      setInfo('Ha van fiók ezzel a címmel, elküldtem a jelszó-visszaállító levelet. Nézd meg a postafiókod (a Spam mappát is)!')
     })
   }
 

@@ -11,7 +11,7 @@ export const routes = [
     path: '/',
     title: 'HN Personal Training – Személyre szabott edzés & támogatás | Horváth Nikoletta',
     description:
-      'Személyi edző Budapesten: ingyenes konzultáció, személyi edzés, 3 hónapos Alap, Prémium és VIP csomagok, csoportos órák és céges személyi edzés.',
+      'Személyi edző Budapesten: ingyenes konzultáció, személyi edzés, 3 hónapos Alap, Prémium és VIP csomagok, céges személyi edzés – csoportos órák hamarosan.',
   },
   {
     path: '/foglalas',
@@ -86,8 +86,9 @@ export const jsonLd = {
   description: routes[0].description,
   founder: { '@type': 'Person', name: 'Horváth Nikoletta', jobTitle: 'Személyi edző, fitness instruktor' },
   email: 'info@honiedzo.hu',
-  priceRange: '4 000 Ft – 381 000 Ft',
-  sameAs: ['https://www.instagram.com/honiedzo/'],
+  telephone: '+36 70 625 0303',
+  priceRange: '3 000 Ft – 666 000 Ft',
+  sameAs: ['https://www.instagram.com/honiedzo/', 'https://www.facebook.com/share/1EDjnNRDXd/'],
   areaServed: 'Budapest',
   address: { '@type': 'PostalAddress', addressLocality: 'Budapest', addressCountry: 'HU' },
   makesOffer: services.map((s) => ({
