@@ -39,7 +39,7 @@ export default function LeadMagnet({ full = false }) {
   const [code, setCode] = useState(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [form, setForm] = useState({ name: '', email: '', gdpr: false, news: true, website: '' })
+  const [form, setForm] = useState({ name: '', email: '', gdpr: false, news: false, website: '' })
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
 
   const submit = async (e) => {

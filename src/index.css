@@ -260,7 +260,7 @@ html.menu-lock .fab { display: none; }
 .stat { text-align: center; padding: 30px 10px; border-radius: 18px; border: 1px solid rgba(255, 31, 143, 0.2); background: radial-gradient(circle at 50% 0, rgba(255, 31, 143, 0.15), transparent 70%); transition: transform 0.4s, box-shadow 0.4s; }
 .stat:hover { transform: translateY(-8px); box-shadow: 0 10px 40px rgba(255, 31, 143, 0.3); }
 .stat strong { display: block; font-family: var(--f-display); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4rem); color: var(--pink); text-shadow: var(--glow); }
-.stat span { color: var(--muted); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; font-weight: 600; }
+.stat > span { color: var(--muted); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; font-weight: 600; }
 
 /* ---------- Companies preview ---------- */
 .companies-preview { position: relative; padding: 90px 0; overflow: hidden; border-block: 1px solid var(--line); }
@@ -497,7 +497,7 @@ html.menu-lock .fab { display: none; }
   0%, 100% { box-shadow: 0 0 10px rgba(255, 31, 143, 0.45); border-color: var(--pink); }
   50% { box-shadow: 0 0 28px var(--pink), 0 0 60px rgba(255, 31, 143, 0.45); border-color: #fff; }
 }
-.launch-icon { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--pink); color: #fff; flex-shrink: 0; animation: blink 1s steps(2, start) infinite; }
+.launch-icon { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--pink); color: #fff; flex-shrink: 0; animation: blink 1s step-end infinite; }
 @keyframes blink { 50% { background: #fff; color: var(--pink); } }
 .launch-text { display: grid; gap: 2px; font-size: 0.95rem; line-height: 1.35; }
 .launch-text strong { color: var(--pink); white-space: nowrap; }
