@@ -250,10 +250,14 @@ export const adminPaymentReminder = (bookingId) => call('adminPaymentReminder', 
 export const adminSendMessage = (data) => call('adminSendMessage', data)
 export const setPaid = (bookingId, paid) => updateDoc(doc(bookingsCol, bookingId), { paid })
 
-export async function createPass({ email, holderName, type, price, paid, note, purchasedAt }) {
+// ÁSZF 7.: ajándékutalvánnyal vett bérletet 2 hónapon belül kell elkezdeni (csoportos bérletet 30 napon belül).
+export const voucherStartNote = (scope) => (scope === 'group' ? '30 napon belül' : '2 hónapon belül')
+
+export async function createPass({ email, holderName, type, price, paid, note, purchasedAt, voucher = false }) {
   const bought = purchasedAt || new Date()
   const mustStartBy = new Date(bought)
-  mustStartBy.setDate(mustStartBy.getDate() + START_WITHIN_DAYS)
+  if (voucher && type.scope !== 'group') mustStartBy.setMonth(mustStartBy.getMonth() + 2)
+  else mustStartBy.setDate(mustStartBy.getDate() + START_WITHIN_DAYS)
   await setDoc(doc(passesCol), {
     email: email.trim().toLowerCase(),
     holderName: (holderName || '').trim(),
@@ -273,6 +277,7 @@ export async function createPass({ email, holderName, type, price, paid, note, p
     price: price === '' || price == null ? null : Number(price),
     paid: !!paid,
     note: (note || '').trim(),
+    voucher: !!voucher,
     active: true,
     createdAt: serverTimestamp(),
   })

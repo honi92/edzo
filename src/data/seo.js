@@ -15,9 +15,9 @@ export const routes = [
   },
   {
     path: '/foglalas',
-    title: 'Online időpontfoglalás – csoportos órák és személyi edzés | HN Personal Training',
+    title: 'Online időpontfoglalás – személyi edzés és konzultáció | HN Personal Training',
     description:
-      'Nézd meg a szabad időpontokat, és foglald le a helyed Google-fiókkal pár kattintással: köredzés, GymStick, személyi edzés, konzultáció.',
+      'Nézd meg a szabad időpontokat, és foglald le a helyed Google-fiókkal pár kattintással: személyi edzés, ingyenes konzultáció – a csoportos órák hamarosan indulnak.',
   },
   {
     path: '/admin',
@@ -61,7 +61,7 @@ export const routes = [
   {
     path: '/ajandekutalvany',
     title: 'Ajándékutalvány – ajándékozz egészséget! | HN Personal Training',
-    description: 'Névre szóló ajándékutalvány bármelyik bérlethez és csomaghoz – személyi edzés, csoportos órák, 1 és 3 hónapos csomagok.',
+    description: 'Névre szóló ajándékutalvány bármelyik bérlethez és csomaghoz – személyi edzés, páros edzés, 1 és 3 hónapos csomagok.',
   },
   {
     path: '/ingyenes-anyagok',

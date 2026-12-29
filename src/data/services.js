@@ -283,7 +283,7 @@ export const services = [
     },
     price: '3 000 Ft-tól',
     priceSub: 'területtől függően · több terület egyszerre kedvezménnyel',
-    availableFrom: '2026. december 1-től elérhető',
+    availableFrom: 'Már elérhető',
     // Nem foglalható naptárból: jelentkezés e-mailben vagy Instagramon.
     applyVia: {
       subject: 'Kineziológiai tapaszolás – jelentkezés',

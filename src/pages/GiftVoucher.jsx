@@ -8,7 +8,9 @@ import Reveal from '../components/Reveal'
 import TiltCard from '../components/TiltCard'
 import NeonButton from '../components/NeonButton'
 import CtaBand from '../components/CtaBand'
-import { img } from '../data/services'
+import { img, services } from '../data/services'
+
+const groupSoon = !!services.find((s) => s.slug === 'csoportos-edzesek')?.comingSoon
 
 // TODO: a „HN AJÁNDÉKUTALVÁNY WEBOLDALRA” png-re cserélni (public/img/ mappába másolva)
 const GIFT_HERO = 'p9771.jpg'
@@ -17,7 +19,8 @@ const options = [
   { t: 'Próbaedzés', d: 'Felmérés + teljes edzés – tökéletes első lépés.', p: '8 000 Ft' },
   { t: '5 alkalmas bérlet', d: '5 × 60 perc személyi edzés, 4 hétig érvényes.', p: '44 500 Ft' },
   { t: '10 alkalmas bérlet', d: '10 × 60 perc személyi edzés, 6 hétig érvényes.', p: '85 000 Ft' },
-  { t: 'Csoportos bérlet', d: 'Köredzés és GymStick, 4 / 8 / 12 alkalom – hamarosan indul.', p: '14 000 Ft-tól' },
+  // A csoportos bérlet csak az órák indulása után kerül vissza (lásd services.js → comingSoon).
+  ...(groupSoon ? [] : [{ t: 'Csoportos bérlet', d: 'Köredzés és GymStick, 4 / 8 / 12 alkalom.', p: '14 000 Ft-tól' }]),
   { t: '1 hónapos csomag', d: 'Alap, Prémium vagy VIP – 12 edzés.', p: '99 000 Ft-tól' },
   { t: '3 hónapos csomag', d: 'A nagy változás ajándéka – 36 edzés.', p: '279 000 Ft-tól' },
 ]

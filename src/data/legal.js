@@ -15,4 +15,4 @@ export const HOSTING = {
   web: 'https://support.github.com',
 }
 
-export const LEGAL_UPDATED = '2026. november 11.'
+export const LEGAL_UPDATED = '2026. december 29.'

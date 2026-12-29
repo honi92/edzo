@@ -28,6 +28,7 @@ export default function Privacy() {
         <li><strong>Cél:</strong> kapcsolatfelvétel, ajánlatadás, időpont egyeztetése.</li>
         <li><strong>Jogalap:</strong> a szerződés megkötését megelőző lépések megtétele (GDPR 6. cikk (1) b) pont), illetve hozzájárulásod (6. cikk (1) a) pont).</li>
         <li><strong>Időtartam:</strong> a kapcsolatfelvétel lezárását követő 1 évig; szerződés létrejötte esetén a szerződés megszűnését követő 5 évig (Ptk. elévülési idő).</li>
+        <li><strong>Visszaigazolás:</strong> az üzenet beküldése után automatikus visszaigazoló e-mailt kapsz a megadott címre.</li>
       </ul>
 
       <h2>2/A. Bejelentkezés és online foglalás</h2>
@@ -40,10 +41,10 @@ export default function Privacy() {
 
       <h2>3. Ingyenes anyagok letöltése és hírlevél</h2>
       <ul>
-        <li><strong>Kezelt adatok:</strong> keresztnév, e-mail cím, a feliratkozás időpontja, a hírlevélhez adott hozzájárulás.</li>
+        <li><strong>Kezelt adatok:</strong> keresztnév, e-mail cím, a feliratkozás időpontja, a hírlevélhez adott hozzájárulás, kupon kérése esetén a kiadott kupon sorszáma, kódja, érvényessége és beváltásának ténye.</li>
         <li><strong>Cél:</strong> az ingyenes anyagok elérhetővé tétele; hozzájárulás esetén hírlevél, kedvezménykupon és akciós ajánlatok (pl. ajándékutalvány-akció) küldése.</li>
         <li><strong>Jogalap:</strong> hozzájárulásod (GDPR 6. cikk (1) a) pont; a gazdasági reklámtevékenységről szóló 2008. évi XLVIII. törvény 6. §).</li>
-        <li><strong>Időtartam:</strong> a hozzájárulás visszavonásáig (leiratkozásig). Leiratkozni bármikor lehet a hírlevélben található linkkel vagy e-mailben.</li>
+        <li><strong>Időtartam:</strong> a hozzájárulás visszavonásáig (leiratkozásig). Leiratkozni bármikor lehet e-mailben: elég válaszolni bármelyik levelemre „Leiratkozom” szöveggel, vagy írni az {CONTACT.email} címre. A kiadott kupon adatait a beváltás nyilvántartása miatt a kupon lejártát követő 1 évig őrzöm.</li>
       </ul>
 
       <h2>4. Egészségügyi kérdőív</h2>
@@ -71,6 +72,11 @@ export default function Privacy() {
         A tárhelyszolgáltató a weboldal biztonságos működése érdekében technikai naplóadatokat (pl. IP-cím,
         böngésző típusa, időpont) rögzíthet. A sütikről és a böngészőben tárolt adatokról a{' '}
         <Link to="/sutik">Süti tájékoztatóban</Link> olvashatsz.
+      </p>
+      <p>
+        Az űrlapok robotok és tömeges beküldés elleni védelméhez a beküldő IP-címéből egy visszafejthetetlen kódot
+        képzek (az IP-címet magát nem tárolom), és ezt legfeljebb 1 óráig őrzöm. Jogalap: jogos érdek (GDPR 6. cikk (1)
+        f) pont) – a weboldal és a postafiók védelme.
       </p>
 
       <h2>7. Adatfeldolgozók és címzettek</h2>

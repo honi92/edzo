@@ -18,6 +18,7 @@ import { logger } from 'firebase-functions'
 import { initializeApp } from 'firebase-admin/app'
 import { getFirestore, FieldValue, Timestamp } from 'firebase-admin/firestore'
 import nodemailer from 'nodemailer'
+import { createHash } from 'node:crypto'
 
 initializeApp()
 const db = getFirestore()
@@ -617,6 +618,18 @@ export const maintenance = onSchedule(
   async () => {
     const now = Date.now()
 
+    // 0) Űrlap-védelem: a lejárt (előző órai) visszaélés-számlálók törlése.
+    try {
+      const old = await db.collection('leadRate').where('hour', '<', Math.floor(now / HOUR)).limit(400).get()
+      if (!old.empty) {
+        const batch = db.batch()
+        old.docs.forEach((d) => batch.delete(d.ref))
+        await batch.commit()
+      }
+    } catch (e) {
+      logger.error('leadRate takarítás', e)
+    }
+
     // 1) Csoportos óra minimumlétszám alatt: lemondás 3 órával előtte (ÁSZF).
     const soon = await db
       .collection('slots')
@@ -696,7 +709,8 @@ export const maintenance = onSchedule(
 //   - leads/{id}            minden beküldött űrlap (biztonsági másolat; az admin látja)
 //   - coupons/{email}       kiadott kupon: serial, code, name, email, issuedAt, validUntil, redeemed, redeemedAt, note
 //   - meta/coupons          { last } – a következő sorszám (tranzakcióval, így nincs két egyforma)
-//   - leadRate/{ip}         egyszerű visszaélés-védelem: óránként max. LEAD_PER_HOUR beküldés IP-címenként
+//   - leadRate/{hash}       egyszerű visszaélés-védelem: óránként max. LEAD_PER_HOUR beküldés IP-címenként
+//                           (az IP helyett óránként változó SHA-256 kód; a maintenance 1 órán belül törli)
 // Ugyanarra az e-mail címre nem ad ki új kupont, hanem a korábbit küldi el újra.
 
 const COUPON_PREFIX = 'HN10-'
@@ -709,9 +723,12 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const pad4 = (n) => String(n).padStart(4, '0')
 const couponDocId = (email) => email.replace(/\//g, '_')
 
+// Az IP-címet nem tároljuk: csak egy óránként változó, visszafejthetetlen kódot (SHA-256), amit a
+// maintenance 1 órán belül töröl (Adatkezelési tájékoztató 6. pont).
 async function rateLimit(ip) {
   if (!ip) return
-  const ref = db.doc(`leadRate/${ip.replace(/[^\w.:-]/g, '_').slice(0, 100)}`)
+  const key = createHash('sha256').update(`hn-lead|${Math.floor(Date.now() / HOUR)}|${ip}`).digest('hex').slice(0, 32)
+  const ref = db.doc(`leadRate/${key}`)
   const hour = Math.floor(Date.now() / HOUR)
   const ok = await db.runTransaction(async (tx) => {
     const s = await tx.get(ref)
@@ -765,7 +782,8 @@ function mailCoupon(c) {
 <p style="color:#555;font-size:13px">${esc(COUPON_TERMS)} Beváltáskor mondd be vagy mutasd meg a kuponkódot.</p>
 <p>Foglalj 30 perces ingyenes konzultációt: ${link(`${SITE}/kapcsolat?csomag=konzultacio`, 'honiedzo.hu/kapcsolat')}</p>
 <p>Ha kérdésed van, csak válaszolj erre a levélre.</p>
-<p>Sportos üdvözlettel:<br><strong>Horváth Nikoletta</strong><br>HN Personal Training</p>`,
+<p>Sportos üdvözlettel:<br><strong>Horváth Nikoletta</strong><br>HN Personal Training</p>
+<p style="color:#888;font-size:12px">Ha nem szeretnél tőlem több levelet (akciók, hírek), válaszolj erre a levélre „Leiratkozom” szöveggel, és törlöm a címed.</p>`,
   })
 }
 

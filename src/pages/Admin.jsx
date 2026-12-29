@@ -12,7 +12,7 @@ import {
   watchNotes, saveNote, bookingsForEmail, createSlots, setPublished, updateSlot, deleteSlot, adminCancelSlot, adminAddBooking,
   adminBookingAction, adminPaymentReminder, adminSendMessage, setPaid, createPass, updatePass, passScopeOf, minOf, isActive,
   passLeft, jokersLeft, passValid, startOfWeek, addDays, dayKey, dayShortOf, dayOf, timeOf, dateTimeOf, dateOf, ft,
-  watchLeads, watchCoupons, setCouponRedeemed,
+  watchLeads, watchCoupons, setCouponRedeemed, voucherStartNote,
 } from '../lib/booking'
 
 const TABS = [
@@ -1051,7 +1051,7 @@ function NewPass({ initial, onClose }) {
   // A vendég adatai és a bérlettípus külön állapotban, hogy a típus neve ne írja felül a vendég nevét.
   const [guest, setGuest] = useState({ email: initial.email || '', name: initial.name || '' })
   const [type, setType] = useState({ ...PASS_TYPES[0] })
-  const [extra, setExtra] = useState({ price: PASS_TYPES[0].price, paid: true, note: '', date: todayStr() })
+  const [extra, setExtra] = useState({ price: PASS_TYPES[0].price, paid: true, note: '', date: todayStr(), voucher: false })
   const [busy, setBusy] = useState(false)
   const custom = type.key === 'custom'
   const setT = (k) => (e) => setType({ ...type, [k]: e.target.value })
@@ -1075,6 +1075,7 @@ function NewPass({ initial, onClose }) {
         paid: extra.paid,
         note: extra.note,
         purchasedAt: parseDate(extra.date),
+        voucher: extra.voucher,
       })
       onClose()
     } catch (er) {
@@ -1133,10 +1134,14 @@ function NewPass({ initial, onClose }) {
       {!custom && (
         <p className="adm-muted">
           {SCOPES[type.scope]} · {type.total} alkalom · érvényes {type.validN} {type.validUnit === 'month' ? 'hónapig' : 'hétig'} az első alkalomtól
-          {type.jokers > 0 ? ` · ${type.jokers} Joker` : ''} · 30 napon belül meg kell kezdeni
+          {type.jokers > 0 ? ` · ${type.jokers} Joker` : ''} · {extra.voucher ? voucherStartNote(type.scope) : '30 napon belül'} meg kell kezdeni
         </p>
       )}
       <label className="check"><input type="checkbox" checked={extra.paid} onChange={setX('paid')} /><span>Kifizetve</span></label>
+      <label className="check">
+        <input type="checkbox" checked={extra.voucher} onChange={setX('voucher')} />
+        <span>Ajándékutalványból (a kezdési határidő {voucherStartNote(type.scope)}, az ÁSZF szerint)</span>
+      </label>
       <NeonButton type="submit" disabled={busy}>{busy ? 'Mentés…' : 'Bérlet mentése'}</NeonButton>
     </form>
   )
