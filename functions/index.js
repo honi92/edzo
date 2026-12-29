@@ -5,6 +5,7 @@
 //   adminAddBooking, adminBookingAction,
 //   adminCancelSlot, adminSendMessage,
 //   adminPaymentReminder                        – admin műveletek
+//   submitLead                                  – Kapcsolat űrlap és feliratkozás (10%-os kupon), bejelentkezés nélkül
 // Ütemezett:
 //   maintenance (15 percenként)                 – 3 fő alatti csoportos óra lemondása 3 órával előtte,
 //                                                 emlékeztető e-mail ~1 nappal az óra előtt, bérletlejárat-figyelmeztetés
@@ -688,3 +689,154 @@ export const maintenance = onSchedule(
     }
   },
 )
+
+// ---------------------------------------------------------------- űrlapok (kapcsolat, feliratkozás + 10%-os kupon)
+//
+// submitLead: a Kapcsolat oldal és az ingyenes anyagok feliratkozó űrlapja hívja (bejelentkezés nélkül).
+//   - leads/{id}            minden beküldött űrlap (biztonsági másolat; az admin látja)
+//   - coupons/{email}       kiadott kupon: serial, code, name, email, issuedAt, validUntil, redeemed, redeemedAt, note
+//   - meta/coupons          { last } – a következő sorszám (tranzakcióval, így nincs két egyforma)
+//   - leadRate/{ip}         egyszerű visszaélés-védelem: óránként max. LEAD_PER_HOUR beküldés IP-címenként
+// Ugyanarra az e-mail címre nem ad ki új kupont, hanem a korábbit küldi el újra.
+
+const COUPON_PREFIX = 'HN10-'
+const COUPON_VALID_DAYS = 60
+const COUPON_TERMS =
+  'A 10%-os kupon az első vásárolt bérletre vagy 1 hónapos csomagra érvényes, a feliratkozástól számított 60 napig. Más kedvezménnyel nem vonható össze, és a 3 hónapos csomagokra nem vonatkozik.'
+const LEAD_PER_HOUR = 8
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+const pad4 = (n) => String(n).padStart(4, '0')
+const couponDocId = (email) => email.replace(/\//g, '_')
+
+async function rateLimit(ip) {
+  if (!ip) return
+  const ref = db.doc(`leadRate/${ip.replace(/[^\w.:-]/g, '_').slice(0, 100)}`)
+  const hour = Math.floor(Date.now() / HOUR)
+  const ok = await db.runTransaction(async (tx) => {
+    const s = await tx.get(ref)
+    const d = s.exists && s.data().hour === hour ? s.data() : { hour, n: 0 }
+    if (d.n >= LEAD_PER_HOUR) return false
+    tx.set(ref, { hour, n: d.n + 1 })
+    return true
+  })
+  if (!ok) fail('resource-exhausted', 'Túl sok üzenet érkezett innen rövid idő alatt. Kérlek, próbáld újra később, vagy írj az info@honiedzo.hu címre.')
+}
+
+async function issueCoupon(name, email) {
+  const ref = db.doc(`coupons/${couponDocId(email)}`)
+  const counter = db.doc('meta/coupons')
+  return db.runTransaction(async (tx) => {
+    const [c, m] = await Promise.all([tx.get(ref), tx.get(counter)])
+    if (c.exists) return { ...c.data(), reissued: true }
+    const serial = ((m.exists && m.data().last) || 0) + 1
+    const now = Date.now()
+    const coupon = {
+      serial,
+      code: COUPON_PREFIX + pad4(serial),
+      name,
+      email,
+      issuedAt: Timestamp.fromMillis(now),
+      validUntil: Timestamp.fromMillis(now + COUPON_VALID_DAYS * 24 * HOUR),
+      redeemed: false,
+      redeemedAt: null,
+      note: '',
+    }
+    tx.set(counter, { last: serial }, { merge: true })
+    tx.set(ref, coupon)
+    return { ...coupon, reissued: false }
+  })
+}
+
+function mailCoupon(c) {
+  const first = (c.name || '').split(' ')[0]
+  return send({
+    to: c.email,
+    replyTo: MAILBOX,
+    subject: `A 10%-os kuponod – ${c.code}`,
+    title: `Szia${first ? ' ' + first : ''}! Itt a 10%-os kuponod`,
+    outro: `<p>Köszönöm a feliratkozást! Az ingyenes anyagokat a weboldalon már le is töltheted.</p>
+<div style="margin:22px 0;padding:22px;border:3px solid #ff1f8f;border-radius:16px;background:#140812;color:#fff;text-align:center">
+<div style="font-size:12px;letter-spacing:3px;color:#ff1f8f;font-weight:bold">KEDVEZMÉNY KUPON · № ${pad4(c.serial)}</div>
+<div style="font-size:64px;font-weight:bold;color:#ff1f8f;line-height:1.1;margin:8px 0">10%</div>
+<div style="display:inline-block;border:2px dashed #ff1f8f;border-radius:10px;padding:10px 22px;font-size:24px;font-weight:bold;letter-spacing:3px;background:#2a0618">${esc(c.code)}</div>
+<div style="color:#d9c9d8;font-size:13px;margin-top:12px">Érvényes: ${dateOnly(c.validUntil)}-ig</div>
+</div>
+<p style="color:#555;font-size:13px">${esc(COUPON_TERMS)} Beváltáskor mondd be vagy mutasd meg a kuponkódot.</p>
+<p>Foglalj 30 perces ingyenes konzultációt: ${link(`${SITE}/kapcsolat?csomag=konzultacio`, 'honiedzo.hu/kapcsolat')}</p>
+<p>Ha kérdésed van, csak válaszolj erre a levélre.</p>
+<p>Sportos üdvözlettel:<br><strong>Horváth Nikoletta</strong><br>HN Personal Training</p>`,
+  })
+}
+
+export const submitLead = onCall({ ...callOpts, maxInstances: 5 }, async (req) => {
+  const d = req.data || {}
+  // Csapda mező: ember nem tölti ki (rejtett), a robotok igen – ilyenkor csendben „sikert” mondunk.
+  if (d.website) return { ok: true, code: null }
+
+  const type = d.type === 'subscribe' ? 'subscribe' : 'contact'
+  const name = str(d.name, 100, { required: true })
+  const email = lower(str(d.email, 120))
+  if (!name) fail('invalid-argument', 'Kérlek, add meg a neved.')
+  if (!EMAIL_RE.test(email)) fail('invalid-argument', 'Kérlek, adj meg egy érvényes e-mail címet.')
+  if (d.consent !== true) fail('invalid-argument', 'Az ÁSZF és az adatkezelési tájékoztató elfogadása szükséges.')
+  const phone = str(d.phone, 30)
+  const pkg = str(d.pkg, 120)
+  const message = str(d.message, 3000)
+  const news = type === 'subscribe' && d.news === true
+
+  await rateLimit(req.rawRequest?.ip)
+
+  const lead = {
+    type, name, email, phone, pkg, message, news,
+    consent: true,
+    createdAt: FieldValue.serverTimestamp(),
+  }
+  const leadRef = await db.collection('leads').add(lead)
+
+  let coupon = null
+  if (news) {
+    coupon = await issueCoupon(name, email)
+    await leadRef.update({ couponCode: coupon.code })
+  }
+
+  const tasks = []
+  if (coupon) tasks.push(mailCoupon(coupon))
+  if (type === 'contact') {
+    tasks.push(
+      send({
+        to: email,
+        replyTo: MAILBOX,
+        subject: 'Megkaptam az üzeneted – HN Personal Training',
+        title: 'Köszönöm, megkaptam az üzeneted!',
+        rows: [['Név', name], ['Csomag', pkg], ['Telefon', phone], ['Üzenet', message]],
+        outro: '<p>24 órán belül jelentkezem. Ha addig bármi eszedbe jut, csak válaszolj erre a levélre.</p><p>Sportos üdvözlettel:<br><strong>Horváth Nikoletta</strong></p>',
+      }),
+    )
+  }
+  tasks.push(
+    send({
+      to: MAILBOX,
+      replyTo: email,
+      subject: type === 'contact' ? `Új érdeklődő: ${name} – ${pkg || 'kapcsolat'}` : `Új feliratkozó: ${name}`,
+      title: type === 'contact' ? 'Új üzenet a Kapcsolat oldalról' : 'Új feliratkozó (ingyenes anyagok)',
+      rows: [
+        ['Név', name],
+        ['E-mail', email],
+        ['Telefon', phone],
+        ['Csomag', pkg],
+        ['Üzenet', message],
+        ['Hírlevél / kupon', type === 'subscribe' ? (news ? 'igen' : 'nem') : ''],
+        ['Kupon', coupon ? `${coupon.code}${coupon.reissued ? ' (korábban már kiadva, újraküldve)' : ''}` : ''],
+      ],
+      outro: `<p>Válaszhoz csak nyomj a Válasz gombra. ${link(`${SITE}/admin`, 'Admin felület →')}</p>`,
+    }),
+  )
+  const res = await Promise.allSettled(tasks)
+  const failed = res.filter((r) => r.status === 'rejected')
+  failed.forEach((r) => logger.error('E-mail hiba (űrlap)', r.reason))
+  // Ha a neked szóló értesítő sem ment ki, az üzenet akkor is megvan az adatbázisban (admin → Érdeklődők).
+  if (failed.length) await leadRef.update({ mailError: true })
+
+  return { ok: true, code: coupon ? coupon.code : null }
+})

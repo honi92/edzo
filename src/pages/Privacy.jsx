@@ -76,11 +76,11 @@ export default function Privacy() {
       <h2>7. Adatfeldolgozók és címzettek</h2>
       <ul>
         <li><strong>Tárhely:</strong> {HOSTING.name}, {HOSTING.address} – a weboldal kiszolgálása.</li>
-        <li><strong>E-mail:</strong> Google Ireland Ltd. (Gmail, Google Táblázatok, Apps Script), Gordon House, Barrow Street, Dublin 4, Írország – a beérkező üzenetek fogadása, a feliratkozók és a kiadott kedvezménykuponok nyilvántartása, a kupon e-mailek kiküldése.</li>
+        <li><strong>E-mail:</strong> Google Ireland Ltd. (Gmail / Google Workspace), Gordon House, Barrow Street, Dublin 4, Írország – az e-mailek (űrlap-értesítők, visszaigazolások, kupon e-mailek) küldése és fogadása.</li>
         <li>
           <strong>Bejelentkezés és online foglalási rendszer:</strong> Google Ireland Ltd. (Firebase Authentication és
-          Cloud Firestore), Gordon House, Barrow Street, Dublin 4, Írország – a bejelentkezés és a foglalási adatok
-          tárolása (adatközpont: Frankfurt, Németország).
+          Cloud Firestore, Cloud Functions), Gordon House, Barrow Street, Dublin 4, Írország – a bejelentkezés, a foglalási
+          adatok, a beküldött űrlapok és a kiadott kedvezménykuponok tárolása (adatközpont: Frankfurt, Németország).
         </li>
         <li>
           <strong>Hírlevélküldő:</strong> bevezetése esetén a szolgáltató neve itt kerül feltüntetésre{' '}

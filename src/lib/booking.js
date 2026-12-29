@@ -186,6 +186,19 @@ export const watchNotes = (cb, onErr) =>
   onSnapshot(collection(db, 'clientNotes'), (s) => cb(Object.fromEntries(s.docs.map((d) => [d.id, d.data().text || '']))), onErr)
 export const saveNote = (email, text) => setDoc(doc(db, 'clientNotes', email.toLowerCase()), { text, updatedAt: serverTimestamp() })
 
+// Űrlapok (Kapcsolat, feliratkozás) és a kiadott 10%-os kuponok – a szerver (submitLead) írja őket.
+export const watchLeads = (cb, onErr) =>
+  onSnapshot(query(collection(db, 'leads'), orderBy('createdAt', 'desc')), (s) =>
+    cb(s.docs.map((d) => ({ id: d.id, ...d.data(), createdAt: toDate(d.data().createdAt) }))), onErr)
+export const watchCoupons = (cb, onErr) =>
+  onSnapshot(query(collection(db, 'coupons'), orderBy('serial', 'desc')), (s) =>
+    cb(s.docs.map((d) => {
+      const x = d.data()
+      return { id: d.id, ...x, issuedAt: toDate(x.issuedAt), validUntil: toDate(x.validUntil), redeemedAt: toDate(x.redeemedAt) }
+    })), onErr)
+export const setCouponRedeemed = (id, redeemed) =>
+  updateDoc(doc(db, 'coupons', id), { redeemed, redeemedAt: redeemed ? Timestamp.now() : null })
+
 export async function bookingsForEmail(email) {
   const s = await getDocs(query(bookingsCol, where('email', '==', email.toLowerCase())))
   return s.docs.map(mapBooking).sort((a, b) => (b.slotStart?.getTime() || 0) - (a.slotStart?.getTime() || 0))

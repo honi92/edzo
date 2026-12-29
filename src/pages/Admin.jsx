@@ -12,6 +12,7 @@ import {
   watchNotes, saveNote, bookingsForEmail, createSlots, setPublished, updateSlot, deleteSlot, adminCancelSlot, adminAddBooking,
   adminBookingAction, adminPaymentReminder, adminSendMessage, setPaid, createPass, updatePass, passScopeOf, minOf, isActive,
   passLeft, jokersLeft, passValid, startOfWeek, addDays, dayKey, dayShortOf, dayOf, timeOf, dateTimeOf, dateOf, ft,
+  watchLeads, watchCoupons, setCouponRedeemed,
 } from '../lib/booking'
 
 const TABS = [
@@ -21,6 +22,7 @@ const TABS = [
   { v: 'clients', l: 'Vendégek & bérletek', icon: Contact },
   { v: 'reports', l: 'Kimutatás', icon: BarChart3 },
   { v: 'message', l: 'Üzenet', icon: Send },
+  { v: 'leads', l: 'Érdeklődők & kuponok', icon: Ticket },
 ]
 
 const errAlert = (e) => alert(`Hiba: ${e.message}`)
@@ -107,6 +109,7 @@ function AdminPanel() {
       {tab === 'clients' && <Clients passes={passes} users={users} />}
       {tab === 'reports' && <Reports passes={passes} />}
       {tab === 'message' && <Message />}
+      {tab === 'leads' && <Leads />}
     </Shell>
   )
 }
@@ -688,6 +691,128 @@ function BookingList() {
                   <td data-label="Fizetés"><PayBadge b={b} />{b.passName && <><br /><small>{b.passName}</small></>}</td>
                   <td data-label="Foglalva">{b.createdAt ? dateTimeOf(b.createdAt) : '…'}</td>
                   <td><BookingActions b={b} compact /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------- Érdeklődők & kuponok
+
+const LEAD_TYPES = { contact: 'Kapcsolat űrlap', subscribe: 'Feliratkozás' }
+
+function Leads() {
+  const [leads, setLeads] = useState(null)
+  const [coupons, setCoupons] = useState(null)
+  const [q, setQ] = useState('')
+
+  useEffect(() => watchLeads(setLeads, (e) => { console.error(e); setLeads([]) }), [])
+  useEffect(() => watchCoupons(setCoupons, (e) => { console.error(e); setCoupons([]) }), [])
+
+  const now = new Date()
+  const needle = q.trim().toLowerCase()
+  const match = (...vals) => !needle || vals.some((v) => (v || '').toLowerCase().includes(needle))
+  const cList = (coupons || []).filter((c) => match(c.code, c.name, c.email))
+  const lList = (leads || []).filter((l) => match(l.name, l.email, l.phone, l.pkg, l.message, l.couponCode))
+  const redeemed = (coupons || []).filter((c) => c.redeemed).length
+
+  const exportCsv = () =>
+    csvDownload(`erdeklodok-${todayStr()}.csv`, [
+      ['Beérkezett', 'Típus', 'Név', 'E-mail', 'Telefon', 'Csomag', 'Üzenet', 'Hírlevél', 'Kupon'],
+      ...lList.map((l) => [
+        l.createdAt ? dateTimeOf(l.createdAt) : '', LEAD_TYPES[l.type] || l.type, l.name, l.email, l.phone, l.pkg, l.message,
+        l.type === 'subscribe' ? (l.news ? 'igen' : 'nem') : '', l.couponCode || '',
+      ]),
+    ])
+
+  return (
+    <div>
+      <div className="adm-toolbar">
+        <input className="adm-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Keresés név, e-mail, kuponkód szerint…" />
+        <div className="adm-row">
+          <button className="adm-btn" onClick={exportCsv} disabled={!lList.length}><Download size={16} /> Excel (CSV)</button>
+        </div>
+      </div>
+
+      <h2 className="adm-h2">Kuponok</h2>
+      <p className="adm-muted">
+        Kiadva: <strong>{coupons?.length ?? '…'}</strong> · Beváltva: <strong>{redeemed}</strong>
+        {coupons?.length ? ` (${Math.round((redeemed / coupons.length) * 100)}%)` : ''}
+        {' '}· Beváltáskor keresd meg a kódot, és pipáld be.
+      </p>
+      {coupons === null ? (
+        <p className="adm-muted">Betöltés…</p>
+      ) : cList.length === 0 ? (
+        <p className="adm-muted">Még nincs kiadott kupon.</p>
+      ) : (
+        <div className="adm-table-wrap">
+          <table className="adm-table">
+            <thead><tr><th>Kód</th><th>Név</th><th>E-mail</th><th>Kiadva</th><th>Érvényes</th><th>Beváltva</th></tr></thead>
+            <tbody>
+              {cList.map((c) => {
+                const expired = c.validUntil && c.validUntil < now
+                return (
+                  <tr key={c.id} className={c.redeemed || expired ? 'past' : ''}>
+                    <td data-label="Kód"><strong>{c.code}</strong></td>
+                    <td data-label="Név">{c.name}</td>
+                    <td data-label="E-mail"><a href={`mailto:${c.email}`}>{c.email}</a></td>
+                    <td data-label="Kiadva">{c.issuedAt ? dateOf(c.issuedAt) : ''}</td>
+                    <td data-label="Érvényes">
+                      {c.validUntil ? dateOf(c.validUntil) : ''}
+                      {expired && !c.redeemed && <small className="adm-tag unpaid">lejárt</small>}
+                    </td>
+                    <td data-label="Beváltva">
+                      <label className="check">
+                        <input
+                          type="checkbox"
+                          checked={!!c.redeemed}
+                          onChange={(e) => setCouponRedeemed(c.id, e.target.checked).catch(errAlert)}
+                        />
+                        <span>{c.redeemed ? (c.redeemedAt ? dateOf(c.redeemedAt) : 'igen') : 'nem'}</span>
+                      </label>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <h2 className="adm-h2">Beérkezett űrlapok</h2>
+      <p className="adm-muted">Minden üzenet e-mailben is megérkezik az info@honiedzo.hu címre; itt biztonsági másolatként is megvan.</p>
+      {leads === null ? (
+        <p className="adm-muted">Betöltés…</p>
+      ) : lList.length === 0 ? (
+        <p className="adm-muted">Még nem érkezett űrlap.</p>
+      ) : (
+        <div className="adm-table-wrap">
+          <table className="adm-table">
+            <thead><tr><th>Beérkezett</th><th>Név</th><th>Elérhetőség</th><th>Tartalom</th></tr></thead>
+            <tbody>
+              {lList.map((l) => (
+                <tr key={l.id}>
+                  <td data-label="Beérkezett">
+                    <strong>{l.createdAt ? dateTimeOf(l.createdAt) : '…'}</strong><br /><small>{LEAD_TYPES[l.type] || l.type}</small>
+                  </td>
+                  <td data-label="Név">
+                    {l.name}
+                    {l.couponCode && <small className="adm-tag">{l.couponCode}</small>}
+                    {l.mailError && <small className="adm-tag unpaid">e-mail hiba</small>}
+                  </td>
+                  <td data-label="Elérhetőség">
+                    {l.phone && <><a href={`tel:${l.phone.replace(/\s/g, '')}`}>{l.phone}</a><br /></>}
+                    <a href={`mailto:${l.email}`}>{l.email}</a>
+                  </td>
+                  <td data-label="Tartalom">
+                    {l.pkg && <strong>{l.pkg}</strong>}
+                    {l.message && <><br /><small className="adm-note">„{l.message}”</small></>}
+                    {l.type === 'subscribe' && <small>Hírlevél: {l.news ? 'igen' : 'nem'}</small>}
+                  </td>
                 </tr>
               ))}
             </tbody>

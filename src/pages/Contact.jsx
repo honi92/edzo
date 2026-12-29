@@ -28,18 +28,35 @@ export default function Contact() {
     pkg: params.get('csomag') || services[0].slug,
     msg: '',
     gdpr: false,
+    website: '',
   })
   const [sent, setSent] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
 
   const submit = async (e) => {
     e.preventDefault()
-    const pkg = options.find((o) => o.v === form.pkg)?.l || form.pkg
-    await submitLead({
-      subject: `Időpontfoglalás – ${pkg}`,
-      fields: { Név: form.name, Email: form.email, Telefon: form.phone, Csomag: pkg, Üzenet: form.msg },
-    }).catch(() => {})
-    setSent(true)
+    setBusy(true)
+    setError('')
+    try {
+      await submitLead({
+        type: 'contact',
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        pkg: options.find((o) => o.v === form.pkg)?.l || form.pkg,
+        message: form.msg,
+        consent: form.gdpr,
+        website: form.website,
+      })
+      setSent(true)
+      setForm((f) => ({ ...f, msg: '' }))
+    } catch (err) {
+      setError(`${err.message || 'Valami hiba történt.'} Ha nem sikerül, írj közvetlenül: ${CONTACT.email}`)
+    } finally {
+      setBusy(false)
+    }
   }
 
   const contacts = [
@@ -93,7 +110,7 @@ export default function Contact() {
                     <CheckCircle2 size={80} />
                   </motion.div>
                   <h3>Köszönöm!</h3>
-                  <p>Megnyílt a leveleződ az előre kitöltött üzenettel – küldd el, és 24 órán belül jelentkezem!</p>
+                  <p>Megkaptam az üzeneted, 24 órán belül jelentkezem! Visszaigazolást is küldtem e-mailben.</p>
                   <NeonButton onClick={() => setSent(false)} variant="ghost">Új üzenet</NeonButton>
                 </motion.div>
               ) : (
@@ -132,8 +149,18 @@ export default function Contact() {
                       <Link to="/adatkezeles">Adatkezelési tájékoztatót</Link>.
                     </span>
                   </label>
-                  <NeonButton type="submit" size="lg">
-                    <Send size={16} /> Küldés
+                  <input
+                    className="hp-field"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={form.website}
+                    onChange={set('website')}
+                    name="website"
+                  />
+                  {error && <p className="form-error" role="alert">{error}</p>}
+                  <NeonButton type="submit" size="lg" disabled={busy}>
+                    <Send size={16} /> {busy ? 'Küldés…' : 'Küldés'}
                   </NeonButton>
                 </motion.form>
               )}

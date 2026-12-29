@@ -38,26 +38,31 @@ export default function LeadMagnet({ full = false }) {
   const [unlocked, setUnlocked] = useState(() => localStorage.getItem(UNLOCK_KEY) === '1')
   const [code, setCode] = useState(null)
   const [busy, setBusy] = useState(false)
-  const [form, setForm] = useState({ name: '', email: '', gdpr: false, news: true })
+  const [error, setError] = useState('')
+  const [form, setForm] = useState({ name: '', email: '', gdpr: false, news: true, website: '' })
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
 
   const submit = async (e) => {
     e.preventDefault()
     setBusy(true)
-    const res = await submitLead({
-      subject: 'Feliratkozás – ingyenes anyagok',
-      fields: {
-        Név: form.name,
-        Email: form.email,
-        'Hírlevél (kupon, akciók)': form.news ? 'igen' : 'nem',
-        'ÁSZF és adatkezelési hozzájárulás': 'igen',
-        Időpont: new Date().toLocaleString('hu-HU'),
-      },
-    }).catch(() => ({}))
-    setCode(res.code || null)
-    setBusy(false)
-    localStorage.setItem(UNLOCK_KEY, '1')
-    setUnlocked(true)
+    setError('')
+    try {
+      const res = await submitLead({
+        type: 'subscribe',
+        name: form.name,
+        email: form.email,
+        news: form.news,
+        consent: form.gdpr,
+        website: form.website,
+      })
+      setCode(res?.code || null)
+      localStorage.setItem(UNLOCK_KEY, '1')
+      setUnlocked(true)
+    } catch (err) {
+      setError(err.message || 'Valami hiba történt. Kérlek, próbáld újra!')
+    } finally {
+      setBusy(false)
+    }
   }
 
   const list = full ? freeDownloads : freeDownloads.slice(0, 3)
@@ -122,10 +127,10 @@ export default function LeadMagnet({ full = false }) {
                   {code ? (
                     <p className="lead-code">
                       A 10%-os kuponkódod: <strong>{code}</strong>
-                      <small>A kupont PDF-ben e-mailben is elküldtem.</small>
+                      <small>A kupont e-mailben is elküldtem.</small>
                     </p>
                   ) : (
-                    <p>A 10%-os kuponodat e-mailben küldöm.</p>
+                    <p>Jó letöltést és jó edzést!</p>
                   )}
                   <p className="muted small">({PERSONAL_USE_NOTE}.)</p>
                 </motion.div>
@@ -151,6 +156,16 @@ export default function LeadMagnet({ full = false }) {
                       <Link to="/adatkezeles">Adatkezelési tájékoztatót</Link>.
                     </span>
                   </label>
+                  <input
+                    className="hp-field"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={form.website}
+                    onChange={set('website')}
+                    name="website"
+                  />
+                  {error && <p className="form-error" role="alert">{error}</p>}
                   <NeonButton type="submit" size="lg" disabled={busy}>{busy ? 'Küldés…' : 'Letöltöm ingyen'}</NeonButton>
                   <p className="muted small">({PERSONAL_USE_NOTE}.) Bármikor leiratkozhatsz.</p>
                 </motion.form>

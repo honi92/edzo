@@ -83,5 +83,23 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow write: if false;
     }
+
+    // Űrlapok és kuponok: csak a szerver (submitLead) írja; az admin látja, és a kupon beváltását jelöli.
+    match /leads/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+    match /coupons/{id} {
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['redeemed', 'redeemedAt', 'note']);
+      allow create, delete: if false;
+    }
+    match /meta/{id} {
+      allow read, write: if false;
+    }
+    match /leadRate/{id} {
+      allow read, write: if false;
+    }
   }
 }
