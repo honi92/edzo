@@ -115,7 +115,7 @@ export default function Contact() {
                 </motion.div>
               ) : (
                 <motion.form key="form" className="contact-form" onSubmit={submit} exit={{ opacity: 0, y: -20 }}>
-                  <h3>Időpontfoglalás</h3>
+                  <h3>Írj nekem!</h3>
                   <div className="field-row">
                     <label className="field">
                       <input required value={form.name} onChange={set('name')} placeholder=" " />
