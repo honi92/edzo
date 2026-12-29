@@ -346,6 +346,7 @@ html.menu-lock .fab { display: none; }
 .apply-contacts a { display: inline-flex; align-items: center; gap: 6px; color: var(--pink); font-weight: 700; }
 .apply-contacts a:hover { text-decoration: underline; }
 .apply-box .soon-badge { white-space: nowrap; }
+.service-body .soon-badge { align-self: flex-start; margin-bottom: 8px; }
 @media (max-width: 900px) {
   .apply-box .apply-buttons, .apply-box .apply-contacts { justify-content: center; }
 }

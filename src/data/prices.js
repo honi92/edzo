@@ -99,13 +99,14 @@ export const priceCategories = [
     key: 'csoportos',
     label: 'Csoportos órák',
     title: 'Csoportos edzések – köredzés és GymStick',
-    sub: '60 perc · legfeljebb 12 fő · kezdőknek és haladóknak',
+    sub: 'Hamarosan indul! · 60 perc · legfeljebb 12 fő · kezdőknek és haladóknak',
     tables: [svc('csoportos-edzesek').priceTable],
     notes: [
+      'A csoportos órák hamarosan indulnak – amint meghirdetem az időpontokat, a Foglalás oldalon foglalhatsz helyet.',
       'Első óra új vendégeknek: 2 000 Ft (vendégenként egyszer).',
       'Hozd el a barátod! Ha új vendéget hozol, aki bérletet vásárol, egy ingyenes alkalmat kapsz.',
       'Személyi edzéses vendégeimnek érvényes bérlettel 10% kedvezmény a csoportos bérletekből.',
-      'A bérletek a köredzésen és a GymStick edzésen is felhasználhatók. Helyet a Foglalás oldalon foglalhatsz online.',
+      'A bérletek a köredzésen és a GymStick edzésen is felhasználhatók.',
     ],
   },
   {

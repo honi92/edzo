@@ -173,6 +173,7 @@ export function ServiceCard({ s, i }) {
             <motion.div className="service-icon" whileHover={{ scale: 1.2, rotate: 10 }}>
               <Icon name={s.icon} size={30} />
             </motion.div>
+            {s.comingSoon && <span className="soon-badge">{s.comingSoon}</span>}
             <h3>{s.title}</h3>
             <p>{s.short}</p>
             <span className="pill-link">Részletek →</span>

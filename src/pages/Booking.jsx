@@ -244,7 +244,11 @@ export default function Booking() {
             <p className="bk-empty">Időpontok betöltése…</p>
           ) : days.length === 0 ? (
             <div className="bk-empty">
-              <p>Jelenleg nincs meghirdetett szabad időpont{filter !== 'all' ? ' ebben a kategóriában' : ''}.</p>
+              <p>
+                {filter === 'group'
+                  ? 'A csoportos órák hamarosan indulnak! Amint meghirdetem az időpontokat, itt tudod lefoglalni a helyed.'
+                  : `Jelenleg nincs meghirdetett szabad időpont${filter !== 'all' ? ' ebben a kategóriában' : ''}.`}
+              </p>
               <p>
                 Írj nekem, és egyeztetünk: <Link to="/kapcsolat">Kapcsolat</Link>
               </p>

@@ -221,6 +221,10 @@ export const services = [
     price: '4 000 Ft/alkalom',
     priceSub: 'bérlettel már 2 850 Ft-tól',
     duration: '60 perc · max. 12 fő',
+    // Amíg nincs meghirdetett óra: „Hamarosan indul” jelzés a kártyán, az aloldalon, az árlistán és az ajándékutalványnál.
+    comingSoon: 'Hamarosan indul',
+    availableFrom: 'Hamarosan indul',
+    bookingText: 'A csoportos órák hamarosan indulnak! Amint meghirdetem az időpontokat, itt tudod lefoglalni a helyed. Ha szeretnél értesítést kapni az indulásról, írj nekem.',
     description:
       'Közös lendület, személyre igazított terhelés: mindenki a saját szintjén dolgozik, én figyelek a helyes technikára. A köredzésen lüktető zene diktálja a tempót, a GymStick edzés pedig ízületkímélő, mégis hatékony teljes testes erősítés – kezdőknek, ülőmunkát végzőknek és az érett korosztálynak is ideális.',
     includes: [
@@ -242,7 +246,7 @@ export const services = [
     },
     booking: true,
     steps: [
-      { t: 'Jelentkezés', d: 'Foglalj helyet online a Foglalás oldalon, vagy jelentkezz e-mailben.' },
+      { t: 'Jelentkezés', d: 'Az órák hamarosan indulnak: írj nekem, és szólok, amint lehet foglalni. Utána a Foglalás oldalon foglalhatsz helyet online.' },
       { t: 'Egészségügyi kérdőív', d: 'Az első óra előtt kitöltöd, hogy biztonságosan terhelhesselek.' },
       { t: 'Edzés', d: 'Gyere sportruhában, vizes palackkal – az eszközöket én hozom.' },
     ],

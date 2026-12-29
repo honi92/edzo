@@ -154,7 +154,7 @@ export default function ServiceDetail() {
                 </div>
               ) : (
                 <NeonButton to={`/kapcsolat?csomag=${s.slug}`} size="lg">
-                  {s.slug === 'konzultacio' ? 'Időpontot kérek' : 'Jelentkezem'}
+                  {s.slug === 'konzultacio' ? 'Időpontot kérek' : s.comingSoon ? 'Értesíts az indulásról' : 'Jelentkezem'}
                 </NeonButton>
               )}
             </TiltCard>
@@ -342,14 +342,18 @@ export default function ServiceDetail() {
                 <CalendarClock size={44} />
               </motion.span>
               <div>
-                <span className="soon-badge">Új</span>
+                <span className="soon-badge">{s.comingSoon || 'Új'}</span>
                 <h3>Online időpontfoglalás</h3>
                 <p>
                   {s.bookingText ||
                     'Válassz időpontot a csoportos órákra (köredzés, GymStick), nézd meg, van-e még szabad hely, és foglald le a helyed Google-fiókkal pár kattintással.'}
                 </p>
               </div>
-              <NeonButton to="/foglalas">Foglalok</NeonButton>
+              {s.comingSoon ? (
+                <NeonButton to={`/kapcsolat?csomag=${s.slug}`}>Értesíts az indulásról</NeonButton>
+              ) : (
+                <NeonButton to="/foglalas">Foglalok</NeonButton>
+              )}
             </Reveal>
           </div>
         </section>
