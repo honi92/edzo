@@ -9,8 +9,7 @@ export const CONTACT = {
   fullName: 'Horváth Nikoletta Zsuzsanna',
   brand: 'HN Personal Training',
   email: 'info@honiedzo.hu',
-  // Telefonszám nemzetközi formában, pl. '+36 30 123 4567'. Amíg üres, a telefon sor nem jelenik meg,
-  // a Viber gomb pedig a kapcsolat oldalra visz.
+  // Telefonszám nemzetközi formában, pl. '+36 30 123 4567'. Amíg üres, a telefon sor nem jelenik meg.
   phone: '',
   city: 'Budapest',
   // TODO: valódi oldalak linkjei
@@ -22,8 +21,6 @@ export const CONTACT = {
 
 const digits = (p) => p.replace(/[^\d+]/g, '')
 export const telLink = () => (CONTACT.phone ? `tel:${digits(CONTACT.phone)}` : null)
-export const viberLink = () =>
-  CONTACT.phone ? `viber://chat?number=${encodeURIComponent(digits(CONTACT.phone))}` : null
 
 export const LAUNCH = {
   consultations: '2027. január 4.',
@@ -78,7 +75,7 @@ export const services = [
       ],
     },
     steps: [
-      { t: 'Időpontfoglalás', d: 'Írj nekem az űrlapon, e-mailben vagy Viberen.' },
+      { t: 'Időpontfoglalás', d: 'Írj nekem az űrlapon vagy e-mailben.' },
       { t: 'Beszélgetés', d: '30 percben átbeszéljük a céljaidat és a jelenlegi állapotodat.' },
       { t: 'Irány', d: 'Konkrét javaslatot kapsz, és együtt eldöntjük a következő lépést.' },
     ],
@@ -246,7 +243,7 @@ export const services = [
     },
     booking: true,
     steps: [
-      { t: 'Jelentkezés', d: 'Foglalj helyet online a Foglalás oldalon, vagy jelentkezz e-mailben, Viberen.' },
+      { t: 'Jelentkezés', d: 'Foglalj helyet online a Foglalás oldalon, vagy jelentkezz e-mailben.' },
       { t: 'Egészségügyi kérdőív', d: 'Az első óra előtt kitöltöd, hogy biztonságosan terhelhesselek.' },
       { t: 'Edzés', d: 'Gyere sportruhában, vizes palackkal – az eszközöket én hozom.' },
     ],
@@ -550,7 +547,7 @@ export const faqs = [
   },
   {
     q: 'Mi történik, ha le kell mondanom egy edzést?',
-    a: 'Legkésőbb 24 órával előtte lemondhatod telefonon, SMS-ben vagy Viberen. Hirtelen betegség esetén orvosi igazolással az alkalom nem vész el. Az egyéni bérletekben 1, a 3 hónapos csomagokban 2 Joker alkalom van: ilyenkor a későn lemondott edzés sem vész el. A csoportos bérletekre a Joker nem vonatkozik.',
+    a: 'Legkésőbb 24 órával előtte lemondhatod online a Foglalás oldalon, telefonon vagy SMS-ben. Hirtelen betegség esetén orvosi igazolással az alkalom nem vész el. Az egyéni bérletekben 1, a 3 hónapos csomagokban 2 Joker alkalom van: ilyenkor a későn lemondott edzés sem vész el. A csoportos bérletekre a Joker nem vonatkozik.',
   },
   {
     q: 'Hogyan fizethetek?',

@@ -7,7 +7,7 @@ import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import NeonButton from '../components/NeonButton'
 import BrandIcon from '../components/BrandIcon'
-import { CONTACT, services, corporatePlans, threeMonthPackages, img, telLink, viberLink } from '../data/services'
+import { CONTACT, services, corporatePlans, threeMonthPackages, img, telLink } from '../data/services'
 import { submitLead } from '../lib/leads'
 
 const options = [
@@ -45,7 +45,6 @@ export default function Contact() {
   const contacts = [
     { icon: Mail, l: 'Email', v: CONTACT.email, href: `mailto:${CONTACT.email}` },
     CONTACT.phone && { icon: Phone, l: 'Telefon', v: CONTACT.phone, href: telLink() },
-    viberLink() && { brand: 'viber', l: 'Viber', v: 'Írj Viberen', href: viberLink() },
     { icon: MapPin, l: 'Helyszín', v: `${CONTACT.city} · online` },
   ].filter(Boolean)
 

@@ -1,6 +1,6 @@
-import { siFacebook, siInstagram, siViber, siYoutube } from 'simple-icons'
+import { siFacebook, siInstagram, siYoutube } from 'simple-icons'
 
-const icons = { facebook: siFacebook, instagram: siInstagram, viber: siViber, youtube: siYoutube }
+const icons = { facebook: siFacebook, instagram: siInstagram, youtube: siYoutube }
 
 export default function BrandIcon({ name, size = 20 }) {
   return (

@@ -1,5 +1,5 @@
 // Build után minden útvonalhoz külön index.html-t ír a saját title/description/og tagekkel,
-// így a megosztott linkek (Facebook, Messenger, Viber, LinkedIn) helyes előnézetet kapnak,
+// így a megosztott linkek (Facebook, Messenger, LinkedIn) helyes előnézetet kapnak,
 // és a GitHub Pages 200-zal szolgálja ki az aloldalakat. Plusz sitemap.xml, robots.txt, 404.html.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'

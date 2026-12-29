@@ -45,7 +45,7 @@ export default function Cookies() {
 
       <h2>Külső oldalak</h2>
       <p>
-        A Facebook, Instagram és Viber gombok külső oldalakra visznek; ezek saját sütiket használhatnak,
+        A Facebook és Instagram gombok külső oldalakra visznek; ezek saját sütiket használhatnak,
         amelyekre az adott szolgáltató adatkezelési tájékoztatója vonatkozik.
       </p>
 

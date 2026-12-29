@@ -2,14 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import BrandIcon from './BrandIcon'
-import { CONTACT, viberLink } from '../data/services'
+import { CONTACT } from '../data/services'
 
 export const YOUTUBE_SOON = 'Hamarosan elérhetőek online edzésvideók egyedi hozzáféréssel.'
 
-// Facebook, Instagram, Viber és YouTube ikonok. A Viber telefonszám nélkül a kapcsolat oldalra visz,
-// a YouTube amíg nincs csatorna, egy „hamarosan” buborékot mutat.
+// Facebook, Instagram és YouTube ikonok. A YouTube amíg nincs csatorna, egy „hamarosan” buborékot mutat.
 export default function SocialLinks({ className = '' }) {
-  const viber = viberLink()
   const [soon, setSoon] = useState(false)
 
   useEffect(() => {
@@ -21,7 +19,6 @@ export default function SocialLinks({ className = '' }) {
   const items = [
     { key: 'facebook', label: 'Facebook', href: CONTACT.facebook },
     { key: 'instagram', label: 'Instagram', href: CONTACT.instagram },
-    { key: 'viber', label: 'Viber', href: viber, to: viber ? null : '/kapcsolat' },
     { key: 'youtube', label: 'YouTube – online edzésvideók hamarosan', href: CONTACT.youtube, soon: !CONTACT.youtube },
   ]
   return (
