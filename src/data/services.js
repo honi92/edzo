@@ -12,8 +12,7 @@ export const CONTACT = {
   // Telefonszám nemzetközi formában, pl. '+36 30 123 4567'. Amíg üres, a telefon sor nem jelenik meg.
   phone: '+36 70 625 0303',
   city: 'Budapest',
-  // TODO: valódi oldalak linkjei
-  facebook: 'https://www.facebook.com/',
+  facebook: 'https://www.facebook.com/share/1EDjnNRDXd/',
   instagram: 'https://www.instagram.com/honiedzo/',
   // YouTube csatorna linkje; amíg üres, az ikon „hamarosan” üzenetet mutat.
   youtube: '',
