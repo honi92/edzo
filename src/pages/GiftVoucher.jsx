@@ -107,7 +107,7 @@ export default function GiftVoucher() {
         eyebrow="Ajándékutalvány"
         title="Ajándékozz"
         script="egészséget!"
-        sub="Névre szóló ajándékutalvány bármelyik bérlethez és csomaghoz – a legjobb ajándék karácsonyra, születésnapra, bármikor."
+        sub="Névre szóló ajándékutalvány bármelyik bérlethez és csomaghoz – a legjobb ajándék nőnapra, születésnapra, bármikor."
         image={img(GIFT_HERO)}
         pos="center top"
         lower
@@ -118,11 +118,17 @@ export default function GiftVoucher() {
         <div className="container gift-grid">
           <Voucher />
           <div>
-            <SectionTitle eyebrow="Ünnepekre" title="Az ajándék, ami tényleg megváltoztat valamit" />
+            <SectionTitle eyebrow="Nőnapra" title="Az ajándék, ami tényleg megváltoztat valamit" />
             <Reveal>
               <p className="detail-desc">
                 Egy ajándékutalvány nem a fiókban végzi: erőt, energiát és önbizalmat ad. Válaszd ki a bérletet vagy
                 csomagot, én pedig a megajándékozott nevére kiállítom az utalványt.
+              </p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="detail-desc">
+                <strong>Nőnapi akció:</strong> február 14. és március 8. között az 5 és 10 alkalmas bérletre szóló
+                utalvány mellé +1 ajándék edzés jár.
               </p>
             </Reveal>
             <div className="hero-actions">
