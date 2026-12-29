@@ -12,8 +12,14 @@ import { submitLead } from '../lib/leads'
 
 const options = [
   ...services.filter((s) => !s.featured).map((s) => ({ v: s.slug, l: s.title })),
+  { v: 'berlet-5', l: '5 alkalmas bérlet' },
+  { v: 'berlet-10', l: '10 alkalmas bérlet' },
+  ...threeMonthPackages.map((p) => ({ v: `1-honap-${p.key}`, l: `1 hónapos ${p.name} csomag` })),
   ...threeMonthPackages.map((p) => ({ v: `3-honap-${p.key}`, l: `3 hónapos ${p.name} csomag` })),
   { v: '3-honapos-csomagok', l: '3 hónapos csomag (még nem döntöttem)' },
+  { v: 'paros-edzes', l: 'Páros személyi edzés (alkalom / bérlet)' },
+  { v: 'paros-1-honap', l: 'Páros 1 hónapos csomag' },
+  { v: 'paros-3-honap', l: 'Páros 3 hónapos csomag' },
   ...corporatePlans.map((p) => ({ v: `ceges-${p.months}-honap`, l: `Céges edzés – ${p.months} hónap` })),
   { v: 'power-pentek', l: 'Céges Power Péntek' },
   { v: 'ajandekutalvany', l: 'Ajándékutalvány' },

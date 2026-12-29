@@ -19,7 +19,7 @@ export default function Cookies() {
         A sütik (cookie-k) és a böngésző helyi tárhelye (localStorage) kis adatfájlok, amelyeket a weboldal a
         készülékeden tárol. A honiedzo.hu jelenleg <strong>csak a működéshez szükséges</strong> tárolást használ,
         látogatottságmérő (pl. Google Analytics) vagy marketing (pl. Facebook-pixel) süti nincs az oldalon. A
-        betűtípusokat is saját tárhelyről töltjük, így a látogatásodról harmadik fél nem kap adatot.
+        betűtípusokat is saját tárhelyről töltöm, így a látogatásodról harmadik fél nem kap adatot.
       </p>
 
       <h2>Az oldalon használt tárolás</h2>
@@ -38,9 +38,9 @@ export default function Cookies() {
 
       <h2>Statisztikai és marketing sütik</h2>
       <p>
-        Ha a jövőben látogatottságmérést vagy hirdetéskövetést vezetünk be, azok csak akkor töltődnek be, ha a
+        Ha a jövőben látogatottságmérést vagy hirdetéskövetést vezetek be, azok csak akkor töltődnek be, ha a
         süti-ablakban a „Statisztika” vagy „Marketing” kategóriához hozzájárultál. Az itt szereplő listát ilyenkor
-        frissítjük.
+        frissítem.
       </p>
 
       <h2>Külső oldalak</h2>
