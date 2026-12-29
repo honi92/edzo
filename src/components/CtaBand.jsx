@@ -38,7 +38,7 @@ export default function CtaBand() {
           </motion.div>
         </motion.div>
         <div className="cta-side">
-          <NeonButton to="/kapcsolat" size="lg">Időpontfoglalás</NeonButton>
+          <NeonButton to="/kapcsolat" size="lg">Írj nekem</NeonButton>
           <div className="cta-contacts">
             <a href={`mailto:${CONTACT.email}`}><Mail size={18} /> {CONTACT.email}</a>
             {CONTACT.phone && <a href={telLink()}><Phone size={18} /> {CONTACT.phone}</a>}
